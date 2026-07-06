@@ -35,7 +35,7 @@ def analyze_pockets(protein_id: int, background_tasks: BackgroundTasks, db: Sess
         return {"status": pocket_record.status, "message": f"Job is {pocket_record.status}"}
         
     file_path = get_best_structure_file(protein_id, db)
-    background_tasks.add_task(submit_dogsite_job_async, protein_id, file_path, db)
+    background_tasks.add_task(submit_dogsite_job_async, protein_id, file_path)
     
     return {"status": "pending", "message": "Job submitted in background."}
 
@@ -70,7 +70,7 @@ def analyze_motifs(protein_id: int, background_tasks: BackgroundTasks, db: Sessi
         return {"status": motif_record.status, "message": f"Job is {motif_record.status}"}
         
     file_path = get_best_structure_file(protein_id, db)
-    background_tasks.add_task(submit_folddisco_job_async, protein_id, file_path, db)
+    background_tasks.add_task(submit_folddisco_job_async, protein_id, file_path)
     
     return {"status": "pending", "message": "Job submitted in background."}
 
