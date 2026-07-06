@@ -22,12 +22,14 @@ backend/
 │   │   ├── go_term.py                # GoTerm — Gene Ontology annotations (1:N with protein)
 │   │   ├── reference.py              # Reference — publications (M:N with protein)
 │   │   ├── download.py               # Download — generated downloadable files
+│   │   ├── analysis.py               # ProteinPocket & ProteinMotif tables
 │   │   └── associations.py           # Many-to-many join tables (protein_references)
 │   ├── schemas/                      # Pydantic request/response schemas (Phase 2)
 │   ├── api/
 │   │   └── routes/                   # One FastAPI router per resource
-│   │       └── health.py             # GET /api/health — confirms API + DB are up
-│   └── services/                     # Business logic layer (Phase 2)
+│   │       ├── health.py             # GET /api/health — confirms API + DB are up
+│   │       └── analysis.py           # POST/GET for DoGSite3 and Folddisco
+│   └── services/                     # Business logic layer (dogsite_service, foldseek_service)
 │
 ├── scripts/                          # Data ingestion pipeline
 │   ├── __init__.py
@@ -154,6 +156,8 @@ python -m scripts.fetch_alphafold
 | `go_terms` | Gene Ontology annotations | go_id, term, category |
 | `references` | Linked publications (M:N) | title, authors, doi, pubmed_id |
 | `downloads` | Generated downloadable files | file_type, file_path |
+| `protein_pockets`| Cached DoGSite3 pocket predictions | status, job_id, pockets_data |
+| `protein_motifs` | Cached Folddisco structural motifs | status, job_id, motifs_data |
 
 ## Notes
 

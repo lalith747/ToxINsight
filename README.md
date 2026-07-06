@@ -24,9 +24,9 @@ venomscope/
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| Database schema | ✅ Complete | 9 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references |
+| Database schema | ✅ Complete | 11 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references, protein_pockets, protein_motifs |
 | Ingestion pipeline | ✅ Complete | 5 scripts: UniProt fetch → structure parsing → property computation → AlphaFold fetch |
-| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph and Protein Similarity Network |
+| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph, Similarity Network, and async Structural Analysis (DoGSite3/Folddisco) |
 | Frontend | 🔲 Phase 3 | Planned: Next.js, Mol* 3D viewer, search, compare, dashboard |
 
 ## Tech Stack
@@ -91,3 +91,5 @@ python -m scripts.pipeline --source-dir /path/to/your/pdb/files
 | [UniProt REST](https://rest.uniprot.org) | Protein metadata, sequences, GO terms, references | No |
 | [RCSB PDB](https://data.rcsb.org) | Structure metadata (used via local file parsing) | No |
 | [AlphaFold DB](https://alphafold.ebi.ac.uk/api) | Predicted structure downloads + quality metrics | No |
+| [Proteins.plus DoGSite3](https://proteins.plus/help/dogsite3_rest) | Binding pocket and subpocket prediction | No |
+| [Foldseek Search](https://search.foldseek.com/folddisco) | Structural motif search across PDB and AFDB50 | No |
