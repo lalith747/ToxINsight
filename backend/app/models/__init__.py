@@ -14,6 +14,7 @@ from app.models.reference import Reference
 from app.models.download import Download, FileType
 from app.models.associations import protein_references
 from app.models.similarity import ProteinSimilarity
+from app.models.analysis import ProteinPocket, ProteinMotif
 
 __all__ = [
     "Species",
@@ -28,4 +29,6 @@ __all__ = [
     "FileType",
     "protein_references",
     "ProteinSimilarity",
+    "ProteinPocket",
+    "ProteinMotif",
 ]
