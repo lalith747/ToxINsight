@@ -40,8 +40,10 @@ venomscope/
 
 ## Quick Start
 
-### For Reviewers (Using the Pre-Packaged ZIP)
-If you received the `venomscope_for_professor.zip` file, you do **not** need to run the ingestion pipeline or wait for similarity computations.
+### For Reviewers (Pre-Packaged Database)
+If you are reviewing this project, please **do not** clone this repository directly. Instead, download the fully-loaded ZIP package which contains all 500+ experimental 3D structures and the pre-computed database.
+
+👉 **[Download venomscope_for_professor.zip from the Releases Page](https://github.com/lalith747/venomscope-backend/releases/tag/v1.0.0)**
 
 1. Unzip the file and navigate to the backend folder:
    ```bash
