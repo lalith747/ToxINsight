@@ -26,7 +26,7 @@ venomscope/
 |-----------|--------|---------|
 | Database schema | ✅ Complete | 9 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references |
 | Ingestion pipeline | ✅ Complete | 5 scripts: UniProt fetch → structure parsing → property computation → AlphaFold fetch |
-| Backend API | 🔲 Phase 2 | Health endpoint only; CRUD routes, schemas, and services are next |
+| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph and Protein Similarity Network |
 | Frontend | 🔲 Phase 3 | Planned: Next.js, Mol* 3D viewer, search, compare, dashboard |
 
 ## Tech Stack
@@ -40,6 +40,33 @@ venomscope/
 
 ## Quick Start
 
+### For Reviewers (Using the Pre-Packaged ZIP)
+If you received the `venomscope_for_professor.zip` file, you do **not** need to run the ingestion pipeline or wait for similarity computations.
+
+1. Unzip the file and navigate to the backend folder:
+   ```bash
+   cd venomscope-repo-2/backend
+   ```
+2. Start the database using Docker:
+   ```bash
+   docker-compose up -d
+   ```
+3. Load the pre-computed database dump:
+   ```bash
+   cat venomscope_db_dump.sql | docker-compose exec -T db psql -U venomscope -d venomscope
+   ```
+4. Set up the Python environment and run the server:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload
+   ```
+5. View the interactive API documentation at: **http://localhost:8000/docs**
+
+---
+
+### For Developers (From Scratch)
 See [`backend/README.md`](backend/README.md) for detailed setup instructions.
 
 ```bash
