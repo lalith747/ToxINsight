@@ -1,0 +1,6 @@
+pdb_id,uniprot_id
+# Fill in one row per structure file you've downloaded.
+# pdb_id must match the filename (without extension) in data/structures/experimental/
+# uniprot_id must already exist in the proteins table (add the protein first if it doesn't).
+# Example:
+# 1JD0,P0C1Z0

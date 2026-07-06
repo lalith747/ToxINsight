@@ -1,0 +1,35 @@
+# --- Python / backend ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.env
+backend/.env
+
+# --- Node / frontend ---
+node_modules/
+dist/
+.vite/
+frontend/.env
+frontend/.env.local
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Data / large files ---
+# Ignore structure files by extension (they can live anywhere in the repo)
+*.pdb
+*.cif
+*.ent
+
+# Ignore generated exports
+backend/data/exports/
+
+# Keep .gitkeep sentinel files so empty directories are tracked
+!**/.gitkeep
+
+# Keep the CSV mapping template (it's small and should be versioned)
+!backend/data/mapping/pdb_uniprot_map.csv
