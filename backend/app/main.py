@@ -15,6 +15,8 @@ from app.api.routes import (
     graph,
     network,
     analysis,
+    interactions,
+    query,
 )
 
 app = FastAPI(
@@ -43,6 +45,8 @@ app.include_router(prediction.router, prefix="/api/v1")
 app.include_router(graph.router, prefix="/api/v1")
 app.include_router(network.router, prefix="/api/v1")
 app.include_router(analysis.router, prefix="/api/v1")
+app.include_router(interactions.router, prefix="/api/v1")
+app.include_router(query.router, prefix="/api/v1")
 
 
 @app.get("/")

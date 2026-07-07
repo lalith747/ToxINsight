@@ -7,6 +7,7 @@ from app.models.structure import Structure
 from app.models.analysis import ProteinPocket, ProteinMotif
 from app.services.dogsite_service import submit_dogsite_job_async
 from app.services.foldseek_service import submit_folddisco_job_async
+from app.services.analysis_manager import trigger_full_analysis
 import os
 
 router = APIRouter(prefix="/analysis", tags=["analysis"])
@@ -22,6 +23,14 @@ def get_best_structure_file(protein_id: int, db: Session) -> str:
             return struct.file_path
             
     raise HTTPException(status_code=404, detail="Structure file not found on disk.")
+
+@router.post("/{protein_id}")
+def run_full_analysis(protein_id: int, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    """
+    Triggers or checks the status of all analysis tools for a protein.
+    Returns a combined status object.
+    """
+    return trigger_full_analysis(protein_id, background_tasks, db)
 
 @router.post("/pockets/{protein_id}")
 def analyze_pockets(protein_id: int, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
