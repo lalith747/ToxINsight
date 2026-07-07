@@ -16,7 +16,13 @@ def get_protein_interactions(protein_id: int, db: Session = Depends(get_db)):
     if not protein:
         raise HTTPException(status_code=404, detail="Protein not found")
         
-    interactions = get_or_fetch_interactions(protein_id, db)
+    try:
+        interactions = get_or_fetch_interactions(protein_id, db)
+    except Exception as e:
+        raise HTTPException(
+            status_code=503, 
+            detail="Failed to communicate with STRING DB. Please try again later."
+        )
     
     # Note from user: sort by score descending and label if the top hit is low confidence (<30%)
     # Confidence in STRING is usually 0.0 - 1.0 (or 0 - 1000). A score < 300 is considered low confidence.

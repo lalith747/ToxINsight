@@ -35,7 +35,7 @@ def resolve_sequence_remote(sequence: str) -> dict | None:
     # 1. UniParc Exact Match
     try:
         uniparc_url = f'https://rest.uniprot.org/uniparc/search?query=sequence:"{clean_seq}"&format=json&size=1'
-        resp = requests.get(uniparc_url, timeout=15)
+        resp = requests.get(uniparc_url, timeout=30)
         resp.raise_for_status()
         data = resp.json()
         
@@ -61,7 +61,7 @@ def resolve_sequence_remote(sequence: str) -> dict | None:
                 metadata = {}
                 try:
                     meta_url = f"https://rest.uniprot.org/uniprotkb/{uniprot_acc}.json"
-                    meta_resp = requests.get(meta_url, timeout=10)
+                    meta_resp = requests.get(meta_url, timeout=30)
                     if meta_resp.status_code == 200:
                         kb_data = meta_resp.json()
                         protein_name = "Unknown"
@@ -73,7 +73,7 @@ def resolve_sequence_remote(sequence: str) -> dict | None:
                             "organism": kb_data.get("organism", {}).get("scientificName", "Unknown"),
                             "family": "Unknown", # Need deeper parsing if needed, but returning basics
                         }
-                except Exception as meta_e:
+                except requests.exceptions.RequestException as meta_e:
                     logger.warning(f"Failed to fetch metadata for {uniprot_acc}: {meta_e}")
                     
                 return {
@@ -82,8 +82,9 @@ def resolve_sequence_remote(sequence: str) -> dict | None:
                     "uniparc_id": uniparc_id,
                     "metadata": metadata
                 }
-    except Exception as e:
+    except requests.exceptions.RequestException as e:
         logger.warning(f"UniParc lookup failed: {e}")
+        raise
         
     # 2. NCBI Fallback (Not implemented here for brevity, usually involves E-utils POST for long sequences)
     # Since this is an exact match and snake venom sequences are often in UniProt, UniParc is highly reliable.

@@ -22,7 +22,7 @@ def get_alphafold_prediction_metadata(uniprot_id: str) -> dict | None:
         resp = requests.get(url, timeout=30)
     except requests.RequestException as e:
         logger.error(f"Network error for {uniprot_id}: {e}")
-        return None
+        raise
 
     if resp.status_code != 200:
         return None
@@ -39,7 +39,7 @@ def download_alphafold_cif(url: str, dest_path: Path) -> bool:
         resp.raise_for_status()
     except requests.RequestException as e:
         logger.error(f"Download failed for {dest_path.name}: {e}")
-        return False
+        raise
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     with open(dest_path, "wb") as f:
@@ -103,4 +103,4 @@ def fetch_and_store_alphafold_model(protein_id: int, uniprot_id: str, db: Sessio
     except Exception as e:
         logger.error(f"Failed to save AlphaFold structure for {uniprot_id} to DB: {e}")
         db.rollback()
-        return None
+        raise

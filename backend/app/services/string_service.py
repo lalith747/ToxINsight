@@ -15,15 +15,16 @@ def map_uniprot_to_string(uniprot_id: str, taxon_id: int) -> str | None:
     """Maps a UniProt ID to a STRING ID."""
     url = f"{STRING_API_BASE}/get_string_ids?identifiers={uniprot_id}&species={taxon_id}"
     try:
-        resp = requests.get(url, timeout=15)
+        resp = requests.get(url, timeout=30)
         if resp.status_code == 400:
             return None # Expected if species taxonomy is unsupported or ID not found
         resp.raise_for_status()
         data = resp.json()
         if data and len(data) > 0:
             return data[0].get("stringId")
-    except Exception as e:
+    except requests.exceptions.RequestException as e:
         logger.error(f"Failed to map UniProt to STRING for {uniprot_id}: {e}")
+        raise
     return None
 
 def fetch_interaction_partners(string_id: str, taxon_id: int, limit: int = 20) -> list[dict]:
@@ -32,7 +33,7 @@ def fetch_interaction_partners(string_id: str, taxon_id: int, limit: int = 20) -
     # relying on limit and score sorting instead of a hard cutoff.
     url = f"{STRING_API_BASE}/interaction_partners?identifiers={string_id}&species={taxon_id}&limit={limit}"
     try:
-        resp = requests.get(url, timeout=15)
+        resp = requests.get(url, timeout=30)
         if resp.status_code == 400:
             return []
         resp.raise_for_status()
@@ -41,9 +42,9 @@ def fetch_interaction_partners(string_id: str, taxon_id: int, limit: int = 20) -
         # Sort by score descending (API usually does this, but being explicit)
         data.sort(key=lambda x: x.get("score", 0), reverse=True)
         return data[:limit]
-    except Exception as e:
+    except requests.exceptions.RequestException as e:
         logger.error(f"Failed to fetch interaction partners for {string_id}: {e}")
-        return []
+        raise
 
 def get_or_fetch_interactions(protein_id: int, db: Session) -> list[ProteinInteraction]:
     """
@@ -123,6 +124,7 @@ def get_or_fetch_interactions(protein_id: int, db: Session) -> list[ProteinInter
         except Exception as e:
             logger.error(f"Failed to cache interactions for {protein.uniprot_id}: {e}")
             db.rollback()
+            raise
             
     # Sort descending by score just in case before returning
     new_interactions.sort(key=lambda x: x.combined_score or 0, reverse=True)

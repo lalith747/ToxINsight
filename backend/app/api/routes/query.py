@@ -34,7 +34,13 @@ def query_by_sequence(query: SequenceQuery, db: Session = Depends(get_db)):
     local_protein = find_local_match(sequence, db)
     if local_protein:
         # Fetch AlphaFold structure
-        structure = fetch_and_store_alphafold_model(local_protein.id, local_protein.uniprot_id, db)
+        try:
+            structure = fetch_and_store_alphafold_model(local_protein.id, local_protein.uniprot_id, db)
+        except Exception as e:
+            raise HTTPException(
+                status_code=503, 
+                detail="Failed to fetch structural data from AlphaFold. Please try again later."
+            )
         
         return {
             "match_type": "exact_local",
@@ -50,7 +56,13 @@ def query_by_sequence(query: SequenceQuery, db: Session = Depends(get_db)):
         }
         
     # 2. Remote Exact Match
-    remote_match = resolve_sequence_remote(sequence)
+    try:
+        remote_match = resolve_sequence_remote(sequence)
+    except Exception as e:
+        raise HTTPException(
+            status_code=503,
+            detail="Failed to communicate with UniProt/UniParc for sequence resolution. Please try again later."
+        )
     if remote_match:
         # We don't have a local protein_id yet, but we know the UniProt ID.
         uniprot_id = remote_match["accession"]
