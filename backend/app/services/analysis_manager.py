@@ -11,6 +11,7 @@ from app.models.analysis import ProteinPocket, ProteinMotif
 from app.services.dogsite_service import submit_dogsite_job_async
 from app.services.foldseek_service import submit_folddisco_job_async
 from app.services.string_service import get_or_fetch_interactions
+from app.services.bindingdb_service import get_or_fetch_ligands
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +77,15 @@ def trigger_full_analysis(protein_id: int, background_tasks: BackgroundTasks, db
         logger.error(f"Failed to fetch interactions: {e}")
         interactions_status = "failed"
         
+    # 4. Ligands (BindingDB)
+    ligands_status = "pending"
+    try:
+        ligands = get_or_fetch_ligands(protein_id, db)
+        ligands_status = "completed" if ligands else "not_found"
+    except Exception as e:
+        logger.error(f"Failed to fetch ligands: {e}")
+        ligands_status = "failed"
+        
     return {
         "protein_id": protein_id,
         "pockets": {
@@ -88,5 +98,8 @@ def trigger_full_analysis(protein_id: int, background_tasks: BackgroundTasks, db
         },
         "interactions": {
             "status": interactions_status
+        },
+        "ligands": {
+            "status": ligands_status
         }
     }

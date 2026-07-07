@@ -16,6 +16,7 @@ from app.models.associations import protein_references
 from app.models.similarity import ProteinSimilarity
 from app.models.analysis import ProteinPocket, ProteinMotif
 from app.models.interaction import ProteinInteraction
+from app.models.binding import ProteinLigand
 
 __all__ = [
     "Species",
@@ -33,4 +34,5 @@ __all__ = [
     "ProteinPocket",
     "ProteinMotif",
     "ProteinInteraction",
+    "ProteinLigand",
 ]
