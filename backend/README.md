@@ -158,10 +158,12 @@ python -m scripts.fetch_alphafold
 | `downloads` | Generated downloadable files | file_type, file_path |
 | `protein_pockets`| Cached DoGSite3 pocket predictions | status, job_id, pockets_data |
 | `protein_motifs` | Cached Folddisco structural motifs | status, job_id, motifs_data |
+| `protein_interactions` | STRING DB interaction partners | partner_string_id, combined_score, status |
+| `protein_ligands` | BindingDB small molecule ligands | monomer_id, affinity_type, affinity_value, status |
 
 ## Notes
 
-- No API keys are required — UniProt, RCSB PDB, PDBe, and AlphaFold are all public REST APIs.
+- No API keys are required — UniProt, RCSB PDB, PDBe, AlphaFold, STRING DB, and BindingDB are all public REST APIs.
 - `.env` is git-ignored. Only `.env.example` is committed.
 - All ingestion scripts are idempotent — safe to re-run without duplicating data.
 - Structure files (*.pdb, *.cif) are git-ignored — they never get committed to the repo.

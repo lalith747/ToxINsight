@@ -24,9 +24,9 @@ venomscope/
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| Database schema | ✅ Complete | 11 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references, protein_pockets, protein_motifs |
+| Database schema | ✅ Complete | 13 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references, protein_pockets, protein_motifs, protein_interactions, protein_ligands |
 | Ingestion pipeline | ✅ Complete | 5 scripts: UniProt fetch → structure parsing → property computation → AlphaFold fetch |
-| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph, Similarity Network, and async Structural Analysis (DoGSite3/Folddisco) |
+| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph, Similarity Network, BindingDB ligands, STRING interactions, Sequence Similarity query, and async Structural Analysis (DoGSite3/Folddisco) |
 | Frontend | 🔲 Phase 3 | Planned: Next.js, Mol* 3D viewer, search, compare, dashboard |
 
 ## Tech Stack
@@ -93,3 +93,5 @@ python -m scripts.pipeline --source-dir /path/to/your/pdb/files
 | [AlphaFold DB](https://alphafold.ebi.ac.uk/api) | Predicted structure downloads + quality metrics | No |
 | [Proteins.plus DoGSite3](https://proteins.plus/help/dogsite3_rest) | Binding pocket and subpocket prediction | No |
 | [Foldseek Search](https://search.foldseek.com/folddisco) | Structural motif search across PDB and AFDB50 | No |
+| [STRING DB](https://string-db.org/cgi/help) | Protein-protein interaction partners and confidence scores | No |
+| [BindingDB](https://www.bindingdb.org/) | Small molecule ligands and binding affinities | No |
