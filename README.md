@@ -101,6 +101,7 @@ npm run dev
 | [UniProt REST](https://rest.uniprot.org) | Protein metadata, sequences, GO terms, references | No |
 | [RCSB PDB](https://data.rcsb.org) | Structure metadata (used via local file parsing) | No |
 | [AlphaFold DB](https://alphafold.ebi.ac.uk/api) | Predicted structure downloads + quality metrics | No |
+| [ESM Atlas (ESMFold)](https://esmatlas.com/about) | Real-time 3D structure prediction from sequence | No |
 | [Proteins.plus DoGSite3](https://proteins.plus/help/dogsite3_rest) | Binding pocket and subpocket prediction | No |
 | [Foldseek Search](https://search.foldseek.com/folddisco) | Structural motif search across PDB and AFDB50 | No |
 | [STRING DB](https://string-db.org/cgi/help) | Protein-protein interaction partners and confidence scores | No |
