@@ -40,9 +40,9 @@ import requests
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from app.core.database import SessionLocal  # noqa: E402
-from app.models.family import Family  # noqa: E402
+from app.models.family import Family, FamilySubgroup  # noqa: E402
 from app.models.go_term import GoTerm  # noqa: E402
-from app.models.protein import Protein  # noqa: E402
+from app.models.protein import Protein, ProteinAlias  # noqa: E402
 from app.models.reference import Reference  # noqa: E402
 from app.models.species import Species  # noqa: E402
 from scripts.utils import (  # noqa: E402
@@ -98,6 +98,28 @@ def _extract_protein_name(data: dict[str, Any]) -> str:
             return full["value"]
 
     return "Unknown protein"
+
+
+def _extract_alternative_names(data: dict[str, Any]) -> list[str]:
+    """
+    Extract all alternative/submission names.
+    """
+    names = set()
+    desc = data.get("proteinDescription", {})
+
+    # Try alternative names
+    for alt in desc.get("alternativeNames", []):
+        full = alt.get("fullName", {})
+        if isinstance(full, dict) and full.get("value"):
+            names.add(full["value"])
+
+    # Try submission names
+    for sub in desc.get("submissionNames", []):
+        full = sub.get("fullName", {})
+        if isinstance(full, dict) and full.get("value"):
+            names.add(full["value"])
+
+    return sorted(names)
 
 
 def _extract_organism(data: dict[str, Any]) -> dict[str, Any]:
@@ -400,6 +422,24 @@ def _get_or_create_family(db, family_name: str, family_code: str) -> Family:
     return family
 
 
+def _get_or_create_subgroup(db, family_id: int, subgroup_name: str) -> FamilySubgroup:
+    """Find an existing FamilySubgroup by name and family, or create a new one."""
+    subgroup = db.query(FamilySubgroup).filter(
+        FamilySubgroup.family_id == family_id,
+        FamilySubgroup.name == subgroup_name
+    ).first()
+
+    if subgroup is None:
+        subgroup = FamilySubgroup(
+            family_id=family_id,
+            name=subgroup_name
+        )
+        db.add(subgroup)
+        db.flush()
+
+    return subgroup
+
+
 def _get_or_create_reference(db, ref_data: dict[str, Any]) -> Reference:
     """
     Find an existing Reference by PubMed ID or DOI, or create a new one.
@@ -549,13 +589,17 @@ def ingest_proteins(
                 org = _extract_organism(data)
                 sim = _extract_similarity_text(data)
                 kws = _extract_keywords(data) or ""
-                fam_name, fam_code = classify_venom_family(f"{name} {sim} {kws}")
+                fam_name, fam_code, subgroup = classify_venom_family(f"{name} {sim} {kws}")
                 _, length = _extract_sequence(data)
                 go_count = len(_extract_go_terms(data))
                 ref_count = len(_extract_references(data))
+                alt_names = _extract_alternative_names(data)
                 print(f"\n  [dry] {uniprot_id} -> {name}")
+                if alt_names:
+                    print(f"         Aliases: {', '.join(alt_names)}")
                 print(f"         Species: {org['scientific_name']}")
-                print(f"         Family:  {fam_name} ({fam_code})")
+                subgroup_str = f" / {subgroup}" if subgroup else ""
+                print(f"         Family:  {fam_name} ({fam_code}){subgroup_str}")
                 print(f"         Length:  {length} aa | GO: {go_count} | Refs: {ref_count}")
                 ingested += 1
                 continue
@@ -572,9 +616,10 @@ def ingest_proteins(
                 domains = _extract_domains(data)
                 keywords = _extract_keywords(data)
                 disease = _extract_disease(data)
+                alt_names = _extract_alternative_names(data)
                 
                 kws_str = keywords or ""
-                family_name, family_code = classify_venom_family(f"{name} {similarity} {kws_str}")
+                family_name, family_code, subgroup_name = classify_venom_family(f"{name} {similarity} {kws_str}")
                 target = _extract_subcellular_location(data)
                 go_terms_data = _extract_go_terms(data)
                 refs_data = _extract_references(data)
@@ -582,6 +627,11 @@ def ingest_proteins(
                 # ── Create/find related records ──
                 species = _get_or_create_species(db, org_info)
                 family = _get_or_create_family(db, family_name, family_code)
+                
+                subgroup_id = None
+                if subgroup_name:
+                    subgroup = _get_or_create_subgroup(db, family.id, subgroup_name)
+                    subgroup_id = subgroup.id
 
                 # ── Create protein ──
                 protein = Protein(
@@ -590,6 +640,7 @@ def ingest_proteins(
                     reviewed=reviewed,
                     species_id=species.id,
                     family_id=family.id,
+                    subgroup_id=subgroup_id,
                     sequence=sequence,
                     length=length,
                     signal_peptide=signal_peptide,
@@ -602,6 +653,11 @@ def ingest_proteins(
                 )
                 db.add(protein)
                 db.flush()  # get protein.id for FK relationships
+
+                # ── Create aliases ──
+                for alt_name in alt_names:
+                    alias = ProteinAlias(protein_id=protein.id, name=alt_name)
+                    db.add(alias)
 
                 # ── Create GO terms ──
                 for gt in go_terms_data:

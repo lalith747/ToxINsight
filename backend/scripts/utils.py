@@ -76,21 +76,53 @@ VENOM_FAMILY_PATTERNS: list[tuple[str, str, str]] = [
 ]
 
 
-def classify_venom_family(text: str) -> tuple[str, str]:
+def classify_venom_family(text: str) -> tuple[str, str, str | None]:
     """
     Match text (name, similarity, keywords) against known venom protein families.
+    Also extracts structural subgroups if applicable (e.g., PLA2 Group I).
 
     Args:
         text: The text to search for family keywords.
 
     Returns:
-        (family_name, family_code) tuple. Falls back to ("Unclassified", "UNK").
+        (family_name, family_code, subgroup) tuple. Falls back to ("Unclassified", "UNK", None).
     """
     text_lower = text.lower()
+    
+    family_name, family_code = "Unclassified", "UNK"
     for pattern, name, code in VENOM_FAMILY_PATTERNS:
         if re.search(pattern, text_lower):
-            return name, code
-    return "Unclassified", "UNK"
+            family_name, family_code = name, code
+            break
+            
+    subgroup = None
+    
+    # Structural subgroup extraction for specific families
+    if family_code == "PLA2":
+        if re.search(r"group i\b", text_lower) and not re.search(r"group ii|group iii", text_lower):
+            subgroup = "Group I"
+        elif re.search(r"group ii\b", text_lower) and not re.search(r"group iii", text_lower):
+            subgroup = "Group II"
+        elif re.search(r"group iii\b", text_lower):
+            subgroup = "Group III"
+    elif family_code == "3FTx":
+        if "short-chain" in text_lower or "short chain" in text_lower:
+            subgroup = "Short-chain"
+        elif "long-chain" in text_lower or "long chain" in text_lower:
+            subgroup = "Long-chain"
+        elif "non-conventional" in text_lower or "non conventional" in text_lower:
+            subgroup = "Non-conventional"
+        elif "weak" in text_lower:
+            subgroup = "Weak toxin"
+    elif family_code == "SVMP":
+        if re.search(r"p-iii|piii\b", text_lower):
+            subgroup = "P-III"
+        elif re.search(r"p-ii|pii\b", text_lower):
+            subgroup = "P-II"
+        elif re.search(r"p-i|pi\b", text_lower):
+            subgroup = "P-I"
+            
+    return family_name, family_code, subgroup
 
 
 # ---------------------------------------------------------------------------

@@ -26,3 +26,4 @@ __all__ = [
     "FamilyStat",
     "StructureResponse",
 ]
+from .analysis import AnalysisDashboardItem

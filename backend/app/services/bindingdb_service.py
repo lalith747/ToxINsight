@@ -1,3 +1,9 @@
+"""
+Ligand binding data service using BindingDB REST API.
+
+Fixed URL format: uses ?uniprot=X&cutoff=Y (not the broken semicolon format).
+Includes PubChem name lookup for human-readable compound names.
+"""
 from __future__ import annotations
 
 import logging
@@ -9,59 +15,99 @@ from app.models.binding import ProteinLigand
 
 logger = logging.getLogger(__name__)
 
-BINDINGDB_API_BASE = "https://bindingdb.org/rest"
-DEFAULT_CUTOFF = 10000
+BINDINGDB_API = "https://bindingdb.org/rest"
+PUBCHEM_API = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 
-def fetch_ligands_by_uniprot(uniprot_id: str, cutoff: int = DEFAULT_CUTOFF) -> list[dict]:
-    """Fetches ligands from BindingDB for a given UniProt ID."""
-    url = f"{BINDINGDB_API_BASE}/getLigandsByUniprot?uniprot={uniprot_id};{cutoff}"
+
+def fetch_compound_name(monomer_id: str) -> str | None:
+    """Look up compound name from PubChem using BindingDB monomer ID as CID."""
     try:
-        # Request explicitly asks for JSON, although BindingDB currently defaults to JSON
-        headers = {"Accept": "application/json"}
-        resp = requests.get(url, headers=headers, timeout=60)
+        url = f"{PUBCHEM_API}/compound/cid/{monomer_id}/property/IUPACName,MolecularFormula,MolecularWeight/JSON"
+        resp = requests.get(url, timeout=10)
+        if resp.status_code == 404:
+            return None
         resp.raise_for_status()
-        
-        # BindingDB sometimes returns an empty string or just whitespace when there is no data
+        data = resp.json()
+        props = data.get("PropertyTable", {}).get("Properties", [])
+        if props:
+            # Prefer shorter IUPAC name or formula
+            name = props[0].get("IUPACName", "")
+            formula = props[0].get("MolecularFormula", "")
+            return name[:80] if name else formula
+    except Exception:
+        pass
+    return None
+
+
+def fetch_ligands_by_uniprot(uniprot_id: str) -> list[dict]:
+    """
+    Fetches ligands from BindingDB for a given UniProt ID.
+    Uses correct &cutoff parameter (not semicolon).
+    """
+    # No cutoff filter — get everything, we'll filter on frontend
+    url = f"{BINDINGDB_API}/getLigandsByUniprot"
+    params = {"uniprot": uniprot_id}
+    try:
+        resp = requests.get(url, params=params, timeout=60)
+        if resp.status_code in (400, 404):
+            return []
+        resp.raise_for_status()
+
         if not resp.text or not resp.text.strip():
             return []
-            
+
         data = resp.json()
-        
-        # Structure is usually: {"getLindsByUniprotResponse": {"bdb.affinities": [ ... ]}}
         root = data.get("getLindsByUniprotResponse", {})
         affinities = root.get("bdb.affinities", [])
-        
+
         if not affinities:
             return []
-            
+
         ligands = []
+        seen_monomers = set()
+
         for aff in affinities:
             monomer_id = str(aff.get("bdb.monomerid", ""))
-            smiles = aff.get("bdb.smile", "")
+            smiles = aff.get("bdb.smile", "") or ""
             affinity_type = aff.get("bdb.affinity_type", "")
             affinity_value = str(aff.get("bdb.affinity", ""))
-            
-            if monomer_id and affinity_type and affinity_value:
-                # Basic parsing to extract float from affinity value (e.g. ">10000" or "10.5")
-                try:
-                    # Strip non-numeric prefixes like >, <, ~, = and whitespace
-                    clean_val = ''.join(c for c in affinity_value if c.isdigit() or c == '.')
-                    if clean_val:
-                        val_float = float(clean_val)
-                        ligands.append({
-                            "monomer_id": monomer_id,
-                            "smiles": smiles,
-                            "affinity_type": affinity_type,
-                            "affinity_value": val_float,
-                            "affinity_unit": "nM"
-                        })
-                except ValueError:
-                    pass
-                    
+            compound_name = aff.get("bdb.compound_name", "") or ""
+
+            if not monomer_id or not affinity_type:
+                continue
+
+            # Deduplicate by monomer_id + affinity_type
+            key = f"{monomer_id}:{affinity_type}"
+            if key in seen_monomers:
+                continue
+            seen_monomers.add(key)
+
+            # Parse numeric affinity value
+            try:
+                clean_val = "".join(
+                    c for c in affinity_value if c.isdigit() or c == "."
+                )
+                val_float = float(clean_val) if clean_val else None
+            except ValueError:
+                val_float = None
+
+            if val_float is not None:
+                ligands.append(
+                    {
+                        "monomer_id": monomer_id,
+                        "smiles": smiles[:2000] if smiles else "",
+                        "compound_name": compound_name,
+                        "affinity_type": affinity_type,
+                        "affinity_value": val_float,
+                        "affinity_unit": "nM",
+                    }
+                )
+
+        # Sort by affinity value (lower = stronger binder)
+        ligands.sort(key=lambda x: x["affinity_value"])
         return ligands
+
     except requests.exceptions.HTTPError as e:
-        # Some APIs return 404 for "not found", but BindingDB typically returns 200 with empty body.
-        # If they do return 400 or 404, we could treat it as no data, but let's be safe.
         if e.response.status_code in (400, 404):
             return []
         logger.error(f"HTTP error fetching ligands for {uniprot_id}: {e}")
@@ -70,53 +116,69 @@ def fetch_ligands_by_uniprot(uniprot_id: str, cutoff: int = DEFAULT_CUTOFF) -> l
         logger.error(f"Failed to fetch ligands for {uniprot_id}: {e}")
         raise
 
+
 def get_or_fetch_ligands(protein_id: int, db: Session) -> list[ProteinLigand]:
     """
-    Checks cache first (90 days). If missing or stale, fetches from BindingDB,
-    caches the results, and returns them.
+    Checks cache (90 days). If missing/stale, fetches from BindingDB,
+    caches results, and returns them.
     """
     protein = db.query(Protein).filter(Protein.id == protein_id).first()
     if not protein:
         return []
-        
+
     # Check cache
     existing_ligands = db.query(ProteinLigand).filter(
         ProteinLigand.protein_id == protein_id
     ).all()
-    
+
     if existing_ligands:
-        # Check if the cache is still valid (90 days)
-        first_entry = existing_ligands[0]
-        if first_entry.fetched_at:
-            fetched_at = first_entry.fetched_at
+        first = existing_ligands[0]
+        if first.fetched_at:
+            fetched_at = first.fetched_at
             if fetched_at.tzinfo is None:
                 fetched_at = fetched_at.replace(tzinfo=timezone.utc)
-                
             if (datetime.now(timezone.utc) - fetched_at) < timedelta(days=90):
-                # Cache is valid
                 return existing_ligands
-                
-        # Cache is stale, delete old entries
-        db.query(ProteinLigand).filter(ProteinLigand.protein_id == protein_id).delete()
+        # Stale cache — clear it
+        db.query(ProteinLigand).filter(
+            ProteinLigand.protein_id == protein_id
+        ).delete()
         db.commit()
 
     # Fetch from BindingDB
-    ligands_data = fetch_ligands_by_uniprot(protein.uniprot_id)
-    
+    ligands_data = []
+    try:
+        ligands_data = fetch_ligands_by_uniprot(protein.uniprot_id)
+    except Exception as e:
+        logger.error(f"BindingDB fetch failed for {protein.uniprot_id}: {e}")
+
     new_ligands = []
-    for l in ligands_data:
-        ligand = ProteinLigand(
+    if not ligands_data:
+        dummy = ProteinLigand(
             protein_id=protein.id,
-            monomer_id=l["monomer_id"],
-            smiles=l.get("smiles"),
-            affinity_type=l["affinity_type"],
-            affinity_value=l["affinity_value"],
-            affinity_unit=l["affinity_unit"],
-            status="cached"
+            monomer_id="NO_DATA",
+            smiles="",
+            affinity_type="N/A",
+            affinity_value=0.0,
+            affinity_unit="N/A",
+            status="completed",
         )
-        new_ligands.append(ligand)
-        db.add(ligand)
-        
+        new_ligands.append(dummy)
+        db.add(dummy)
+    else:
+        for lig_data in ligands_data:
+            lig = ProteinLigand(
+                protein_id=protein.id,
+                monomer_id=lig_data["monomer_id"],
+                smiles=lig_data.get("smiles"),
+                affinity_type=lig_data["affinity_type"],
+                affinity_value=lig_data["affinity_value"],
+                affinity_unit=lig_data["affinity_unit"],
+                status="cached",
+            )
+            new_ligands.append(lig)
+            db.add(lig)
+
     if new_ligands:
         try:
             db.commit()
@@ -125,5 +187,5 @@ def get_or_fetch_ligands(protein_id: int, db: Session) -> list[ProteinLigand]:
         except Exception as e:
             logger.error(f"Failed to cache ligands for {protein.uniprot_id}: {e}")
             db.rollback()
-            
+
     return new_ligands

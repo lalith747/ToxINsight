@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e3a5f;
+  --color-primary-light: #2c4f7c;
+  --color-primary-dark: #132840;
+  --color-accent: #d97706;
+  --color-accent-light: #fbbf24;
+  --color-background: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f8fafc;
+  --color-border: #d1d5db;
+  --color-text-muted: #6b7280;
+  --color-link: #2563eb;
+
+  /* Subtle shadows for depth */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+
+  /* No rounding */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: #111827;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+@layer components {
+  /* Score badge chips */
+  .badge-score {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* pLDDT color bands */
+  .plddt-very-high { background-color: #1d4ed8; color: #fff; }
+  .plddt-confident  { background-color: #0ea5e9; color: #fff; }
+  .plddt-low        { background-color: #f59e0b; color: #fff; }
+  .plddt-very-low   { background-color: #f97316; color: #fff; }
+
+  /* Tab bar */
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-muted);
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .tab-btn:hover {
+    color: var(--color-primary);
+  }
+
+  .tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* Card tile */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-header {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    font-size: 0.8rem;
+    border-collapse: collapse;
+  }
+
+  .data-table th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-surface-elevated);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+  }
+
+  .data-table tbody tr:hover td {
+    background-color: #f8fafc;
+  }
+
+  /* Primary action button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-light);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--color-primary);
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--color-primary);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #eff6ff;
+  }
+
+  /* Spinner */
+  .spinner {
+    animation: spin 1s linear infinite;
+    height: 16px;
+    width: 16px;
+    border: 2px solid #bfdbfe;
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Empty state */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--color-text-muted);
+    text-align: center;
+    gap: 8px;
+  }
+
+  .empty-state svg {
+    opacity: 0.4;
+  }
+}
+
+/* ── PDBe Molstar: kill the expand/fullscreen button ── */
+.msp-btn-link-toggle-controls,
+[title="Expand Viewport"],
+[title="Toggle Controls Panel"],
+.msp-layout-expanded .msp-layout-top-right {
+  display: none !important;
+}

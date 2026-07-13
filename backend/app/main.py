@@ -18,6 +18,8 @@ from app.api.routes import (
     interactions,
     query,
     ligands,
+    taxonomy,
+    compare,
 )
 
 app = FastAPI(
@@ -38,6 +40,7 @@ app.include_router(health.router, prefix="/api", tags=["Health"])
 app.include_router(proteins.router, prefix="/api/v1")
 app.include_router(species.router, prefix="/api/v1")
 app.include_router(families.router, prefix="/api/v1")
+app.include_router(taxonomy.router, prefix="/api/v1")
 app.include_router(structures.router, prefix="/api/v1")
 app.include_router(search.router, prefix="/api/v1")
 app.include_router(stats.router, prefix="/api/v1")
@@ -49,6 +52,7 @@ app.include_router(analysis.router, prefix="/api/v1")
 app.include_router(interactions.router, prefix="/api/v1")
 app.include_router(ligands.router, prefix="/api/v1")
 app.include_router(query.router, prefix="/api/v1")
+app.include_router(compare.router)
 
 
 @app.get("/")

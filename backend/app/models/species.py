@@ -11,8 +11,8 @@ class Species(Base):
     scientific_name = Column(String(150), nullable=False, unique=True, index=True)
     common_name = Column(String(150), nullable=True, index=True)
     taxonomy_id = Column(String(20), nullable=True, index=True)  # NCBI Taxonomy ID
-    genus = Column(String(100), nullable=True)
-    taxonomic_family = Column(String(100), nullable=True)  # taxonomic family, e.g. Viperidae, Elapidae
+    genus = Column(String(100), nullable=True, index=True)
+    taxonomic_family = Column(String(100), nullable=True, index=True)  # taxonomic family, e.g. Viperidae, Elapidae
     habitat = Column(Text, nullable=True)
     image_url = Column(String(500), nullable=True)
 

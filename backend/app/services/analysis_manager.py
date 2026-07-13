@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.models.protein import Protein
 from app.models.structure import Structure
 from app.models.analysis import ProteinPocket, ProteinMotif
-from app.services.dogsite_service import submit_dogsite_job_async
+from app.services.pocket_service import run_pocket_detection
 from app.services.foldseek_service import submit_folddisco_job_async
 from app.services.string_service import get_or_fetch_interactions
 from app.services.bindingdb_service import get_or_fetch_ligands
@@ -44,7 +44,7 @@ def trigger_full_analysis(protein_id: int, background_tasks: BackgroundTasks, db
     if file_path:
         pocket_record = db.query(ProteinPocket).filter(ProteinPocket.protein_id == protein_id).first()
         if not pocket_record or pocket_record.status not in ["pending", "completed"]:
-            background_tasks.add_task(submit_dogsite_job_async, protein_id, file_path)
+            background_tasks.add_task(run_pocket_detection, protein_id, file_path)
             pocket_status = "pending"
         else:
             pocket_status = pocket_record.status

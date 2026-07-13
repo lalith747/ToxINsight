@@ -1,22 +1,22 @@
 # VenomScope
 
-A comprehensive bioinformatics web server for snake venom proteins.
+A comprehensive bioinformatics web server and database for snake venom proteins.
 
 ## What is VenomScope?
 
-VenomScope is a structured database and web interface for exploring snake venom proteins — their sequences, 3D structures (experimental + AlphaFold predicted), physicochemical properties, Gene Ontology annotations, and linked publications. It integrates data from UniProt, RCSB PDB, AlphaFold DB, and PubMed into a single, queryable platform.
+VenomScope is a structured database and interactive web interface for exploring snake venom proteins. It provides in-depth data on sequences, 3D structures (experimental + AlphaFold predicted), physicochemical properties, Gene Ontology annotations, and linked literature. The platform integrates structural biology and bioinformatics tools, including 3D structure visualization, structural similarity searches (Foldseek), pocket prediction (DoGSite3), protein-protein interaction networks (STRING), and small molecule ligand binding data (BindingDB).
 
 ## Repository Structure
 
 ```
 venomscope/
-├── backend/              # FastAPI + PostgreSQL API (see backend/README.md)
+├── backend/              # FastAPI + PostgreSQL API
 │   ├── app/              #   Application source (models, routes, services)
-│   ├── scripts/          #   Data ingestion pipeline (5 scripts)
-│   ├── data/             #   Structure files + mapping (git-ignored)
+│   ├── scripts/          #   Data ingestion & background analysis pipelines
 │   └── alembic/          #   Database migrations
-├── frontend/             # Next.js frontend (Phase 3, not started yet)
-├── .gitignore
+├── frontend/             # React + Vite + Tailwind CSS frontend
+│   ├── public/           #   Static assets
+│   └── src/              #   React components, pages, routing, state
 └── README.md             # This file
 ```
 
@@ -24,30 +24,31 @@ venomscope/
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| Database schema | ✅ Complete | 13 tables: species, families, proteins, structures, properties, go_terms, references, downloads, protein_references, protein_pockets, protein_motifs, protein_interactions, protein_ligands |
-| Ingestion pipeline | ✅ Complete | 5 scripts: UniProt fetch → structure parsing → property computation → AlphaFold fetch |
-| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph, Similarity Network, BindingDB ligands, STRING interactions, Sequence Similarity query, and async Structural Analysis (DoGSite3/Folddisco) |
-| Frontend | 🔲 Phase 3 | Planned: Next.js, Mol* 3D viewer, search, compare, dashboard |
+| Database schema | ✅ Complete | Tables for species, families, proteins, structures, properties, go_terms, references, pockets, motifs, interactions, and ligands. |
+| Data Pipelines | ✅ Complete | Scripts for UniProt ingestion, structure parsing, property computation, and automated background analysis (pockets, interactions, ligands). |
+| Backend API | ✅ Complete | Complete suite of endpoints including Knowledge Graph, Similarity Network, BindingDB ligands, STRING interactions, Sequence Similarity query, and async Structural Analysis (DoGSite3/Foldseek). |
+| Frontend UI | ✅ Complete | React app featuring a modern design, interactive dashboard, advanced search/filtering, protein detail pages, Mol* 3D structure viewer, and side-by-side protein comparison. |
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
-| Backend | FastAPI, SQLAlchemy 2.0, PostgreSQL, Alembic |
-| Ingestion | Biopython, requests, UniProt REST API, AlphaFold DB API |
-| Frontend | Next.js, TypeScript, Tailwind CSS, Mol* Viewer (planned) |
+| Backend | FastAPI, SQLAlchemy 2.0, PostgreSQL, Alembic, Biopython |
+| Ingestion & Analysis | Python, requests, UniProt REST, AlphaFold API, STRING, BindingDB |
+| Frontend | React 18, Vite, TypeScript, Tailwind CSS, Recharts, React Query, React Router |
+| Structure Viewer | PDBe Mol* (Molstar) |
 | Infrastructure | Docker Compose, PostgreSQL 16 |
 
 ## Quick Start
 
 ### For Reviewers (Pre-Packaged Database)
-If you are reviewing this project, please **do not** clone this repository directly. Instead, download the fully-loaded ZIP package which contains all 500+ experimental 3D structures and the pre-computed database.
+If you are reviewing this project, please **do not** clone this repository directly. Instead, download the fully-loaded ZIP package which contains all experimental 3D structures and the pre-computed database.
 
-👉 **[Download venomscope_for_professor.zip from the Releases Page](https://github.com/lalith747/venomscope-backend/releases/tag/v1.0.0)**
+👉 **[Download venomscope_for_professor.zip from the Releases Page](https://github.com/lalith747/venomscope-backend/releases)**
 
 1. Unzip the file and navigate to the backend folder:
    ```bash
-   cd venomscope-repo-2/backend
+   cd venomscope/backend
    ```
 2. Start the database using Docker:
    ```bash
@@ -57,31 +58,40 @@ If you are reviewing this project, please **do not** clone this repository direc
    ```bash
    cat venomscope_db_dump.sql | docker-compose exec -T db psql -U venomscope -d venomscope
    ```
-4. Set up the Python environment and run the server:
+4. Set up the Python environment and run the backend server:
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
    uvicorn app.main:app --reload
    ```
-5. View the interactive API documentation at: **http://localhost:8000/docs**
+5. In a new terminal, start the frontend development server:
+   ```bash
+   cd venomscope/frontend
+   npm install
+   npm run dev
+   ```
+6. Open your browser and navigate to **http://localhost:5173** to view the application.
 
 ---
 
 ### For Developers (From Scratch)
-See [`backend/README.md`](backend/README.md) for detailed setup instructions.
+See [`backend/README.md`](backend/README.md) and [`frontend/README.md`](frontend/README.md) for detailed setup instructions.
 
 ```bash
+# Backend Setup
 cd backend
 cp .env.example .env
 docker compose up -d
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-alembic revision --autogenerate -m "initial schema"
 alembic upgrade head
+python -m scripts.ingest_proteins_from_uniprot # Optional ingestion script
 
-# Populate the database from your structure files:
-python -m scripts.pipeline --source-dir /path/to/your/pdb/files
+# Frontend Setup
+cd ../frontend
+npm install
+npm run dev
 ```
 
 ## External APIs Used

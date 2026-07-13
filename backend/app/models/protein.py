@@ -17,12 +17,12 @@ class Protein(Base):
     # Identity
     uniprot_id = Column(String(20), nullable=False, unique=True, index=True)
     name = Column(String(255), nullable=False, index=True)
-    subfamily = Column(String(150), nullable=True)
     reviewed = Column(Boolean, default=False, nullable=False)
 
     # Relations
     species_id = Column(Integer, ForeignKey("species.id"), nullable=False, index=True)
     family_id = Column(Integer, ForeignKey("families.id"), nullable=False, index=True)
+    subgroup_id = Column(Integer, ForeignKey("family_subgroups.id"), nullable=True, index=True)
 
     # Sequence
     sequence = Column(Text, nullable=False)
@@ -43,6 +43,8 @@ class Protein(Base):
     # --- Relationships ---
     species = relationship("Species", back_populates="proteins")
     family = relationship("Family", back_populates="proteins")
+    subgroup = relationship("FamilySubgroup", back_populates="proteins")
+    aliases = relationship("ProteinAlias", back_populates="protein", cascade="all, delete-orphan")
     structures = relationship("Structure", back_populates="protein", cascade="all, delete-orphan")
     properties = relationship("ProteinProperty", back_populates="protein", uselist=False, cascade="all, delete-orphan")
     go_terms = relationship("GoTerm", back_populates="protein", cascade="all, delete-orphan")
@@ -51,3 +53,19 @@ class Protein(Base):
 
     def __repr__(self) -> str:
         return f"<Protein {self.uniprot_id}>"
+
+
+class ProteinAlias(Base):
+    """
+    Alternative common names for toxins (e.g. 'cobrotoxin').
+    """
+    __tablename__ = "protein_aliases"
+
+    id = Column(Integer, primary_key=True, index=True)
+    protein_id = Column(Integer, ForeignKey("proteins.id"), nullable=False, index=True)
+    name = Column(String(255), nullable=False, index=True)
+
+    protein = relationship("Protein", back_populates="aliases")
+
+    def __repr__(self) -> str:
+        return f"<ProteinAlias {self.name}>"
