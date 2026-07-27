@@ -1,6 +1,6 @@
-# VenomScope Frontend
+# ToxINsight Frontend
 
-The frontend interface for VenomScope, a comprehensive bioinformatics web server for snake venom proteins.
+The frontend interface for ToxINsight, a comprehensive bioinformatics web server for snake venom proteins.
 
 ## Features
 

@@ -1,6 +1,6 @@
-# VenomScope Backend
+# ToxINsight Backend
 
-FastAPI + PostgreSQL backend for VenomScope — a bioinformatics web server for snake venom proteins.
+FastAPI + PostgreSQL backend for ToxINsight — a bioinformatics web server for snake venom proteins.
 
 ## Directory Structure
 

@@ -1,10 +1,10 @@
-# VenomScope
+# ToxINsight
 
 A comprehensive bioinformatics web server and database for snake venom proteins.
 
-## What is VenomScope?
+## What is ToxINsight?
 
-VenomScope is a structured database and interactive web interface for exploring snake venom proteins. It provides in-depth data on sequences, 3D structures (experimental + AlphaFold predicted), physicochemical properties, Gene Ontology annotations, and linked literature. The platform integrates structural biology and bioinformatics tools, including 3D structure visualization, structural similarity searches (Foldseek), pocket prediction (DoGSite3), protein-protein interaction networks (STRING), and small molecule ligand binding data (BindingDB).
+ToxINsight is a structured database and interactive web interface for exploring snake venom proteins. It provides in-depth data on sequences, 3D structures (experimental + AlphaFold predicted), physicochemical properties, Gene Ontology annotations, and linked literature. The platform integrates structural biology and bioinformatics tools, including 3D structure visualization, structural similarity searches (Foldseek), pocket prediction (DoGSite3), protein-protein interaction networks (STRING), and small molecule ligand binding data (BindingDB).
 
 ## Repository Structure
 
