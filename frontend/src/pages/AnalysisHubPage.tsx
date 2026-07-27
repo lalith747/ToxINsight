@@ -1,6 +1,19 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAnalysisDashboard, type AnalysisDashboardItem } from '../api/queries/useAnalysisDashboard';
+import Legend, { type LegendItem } from '../components/ui/Legend';
+
+const ANALYSIS_LEGEND_ITEMS: LegendItem[] = [
+  { type: 'symbol', label: '\u2713 completed', description: 'Analysis job ran successfully and results are available.' },
+  { type: 'symbol', label: '\u2717 failed', description: 'Analysis job ran but returned no results, or an error occurred.' },
+  { type: 'symbol', label: '\u2014 not started', description: 'Analysis has not been triggered for this protein yet.' },
+  { type: 'term', label: 'Binding Pocket', description: 'A cavity on the protein\u2019s 3D surface that could potentially bind a small molecule or drug.' },
+  { type: 'term', label: 'Drug-Score', description: 'A composite score (DoGSiteScorer) estimating how likely a binding pocket is to accommodate a drug-like molecule effectively. Higher is more druggable.' },
+  { type: 'term', label: 'Structural Motif', description: 'A recurring 3D shape or pattern within a protein\u2019s structure, often associated with a specific biological function.' },
+  { type: 'term', label: 'E-value', description: 'A statistical measure of how likely a structural or sequence match occurred by random chance. Lower values mean a more significant, trustworthy match (e.g. 1e-5 is stronger than 0.1).' },
+  { type: 'term', label: 'Probability (Foldseek)', description: 'A calibrated confidence score (0\u20131) that a structural hit is a genuine match rather than noise. Often saturates at 1.000 for strong hits \u2014 not the most useful column for comparing top results. Use Seq. Identity and E-value to differentiate among high-confidence hits.' },
+  { type: 'term', label: 'Seq. Identity', description: 'The percentage of aligned residues that are exactly identical between the query protein and the matched structure. More useful than Probability for ranking top-tier Foldseek hits.' },
+];
 
 function StatusBadge({ status, label }: { status: string; label: string }) {
   if (status === 'completed') {
@@ -25,28 +38,15 @@ export default function AnalysisHubPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto py-6">
-      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between px-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-bold text-gray-900">Computational Analysis Hub</h1>
-          <p className="text-sm text-gray-600">
-            Centralized overview of all computational predictions, structural searches, and interaction networks.
-            Select a protein to view its detailed analysis or trigger new jobs.
-          </p>
-        </div>
-        <button 
-          onClick={async () => {
-            try {
-              const { apiClient } = await import('../api/client');
-              await apiClient.post('/analysis/trigger-all');
-              alert('Global analysis sweep started! Jobs will run in the background.');
-            } catch (err) {
-              alert('Failed to start global analysis.');
-            }
-          }}
-          className="btn-primary shrink-0"
-        >
-          Trigger All Pending
-        </button>
+      <div className="flex flex-col gap-2 px-4">
+        <h1 className="text-2xl font-bold text-gray-900">Structure and Structural Features</h1>
+        <p className="text-sm text-gray-600 max-w-3xl leading-relaxed">
+          This page provides a comprehensive overview of all toxin entries, highlighting whether
+          structural data, binding pockets, motifs, interactions, and ligands are available for each
+          entry. Entries with available features can be further explored in detail, offering insights
+          into structural similarities, ligand availability, and interaction networks. This hub serves
+          as a quick reference for assessing reliability of structural information across the database.
+        </p>
       </div>
 
       <div className="bg-white border border-gray-300 shadow-sm rounded overflow-hidden mx-4">
@@ -138,6 +138,7 @@ export default function AnalysisHubPage() {
           </div>
         )}
       </div>
+      <Legend items={ANALYSIS_LEGEND_ITEMS} />
     </div>
   );
 }

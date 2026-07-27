@@ -20,6 +20,7 @@ from app.api.routes import (
     ligands,
     taxonomy,
     compare,
+    msa,
 )
 
 app = FastAPI(
@@ -53,6 +54,7 @@ app.include_router(interactions.router, prefix="/api/v1")
 app.include_router(ligands.router, prefix="/api/v1")
 app.include_router(query.router, prefix="/api/v1")
 app.include_router(compare.router)
+app.include_router(msa.router)
 
 
 @app.get("/")

@@ -28,8 +28,9 @@ def search_proteins(
 ) -> tuple[int, int, List[Protein]]:
     
     # We join species explicitly because we need it for similarity calculation
+    # We outerjoin Family to search by family code/name
     # We use joinedload to prevent N+1 queries during serialization
-    query = db.query(Protein).join(Species, Protein.species_id == Species.id).options(
+    query = db.query(Protein).join(Species, Protein.species_id == Species.id).outerjoin(Family, Protein.family_id == Family.id).options(
         joinedload(Protein.species),
         joinedload(Protein.family),
         joinedload(Protein.subgroup),
@@ -58,6 +59,8 @@ def search_proteins(
             func.coalesce(func.similarity(Species.common_name, search_term), 0.0),
             func.similarity(Species.genus, search_term),
             func.similarity(Species.taxonomic_family, taxonomic_search_term),
+            func.coalesce(func.similarity(Family.name, search_term), 0.0),
+            func.coalesce(func.similarity(Family.code, search_term), 0.0),
             func.coalesce(alias_sim_subquery, 0.0)
         )
         
@@ -73,7 +76,7 @@ def search_proteins(
         query = query.filter(Protein.species_id == filters.species_id)
 
     if filters.protein_family:
-        query = query.join(Family, Protein.family_id == Family.id).filter(Family.code == filters.protein_family)
+        query = query.filter(Family.code == filters.protein_family)
         
     if filters.taxonomic_family:
         query = query.filter(Species.taxonomic_family.ilike(filters.taxonomic_family))
@@ -87,6 +90,9 @@ def search_proteins(
                 )
             )
         )
+        
+    if filters.reviewed_only:
+        query = query.filter(Protein.reviewed == True)
         
     if filters.min_mw is not None or filters.max_mw is not None:
         query = query.join(ProteinProperty, Protein.id == ProteinProperty.protein_id)

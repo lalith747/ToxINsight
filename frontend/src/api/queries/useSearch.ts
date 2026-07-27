@@ -8,6 +8,7 @@ export interface SearchFilters {
   protein_family?: string;
   taxonomic_family?: string;
   has_experimental_structure?: boolean;
+  reviewed_only?: boolean;
   min_mw?: number;
   max_mw?: number;
 }
@@ -33,6 +34,7 @@ export interface ProteinSummary {
   name: string;
   function?: string;
   length: number;
+  reviewed: boolean;
   species: SpeciesResponse;
   family: FamilyResponse;
 }

@@ -17,6 +17,7 @@ from app.models.similarity import ProteinSimilarity
 from app.models.analysis import ProteinPocket, ProteinMotif
 from app.models.interaction import ProteinInteraction
 from app.models.binding import ProteinLigand
+from app.models.msa import MSAJob
 
 __all__ = [
     "Species",
@@ -35,4 +36,5 @@ __all__ = [
     "ProteinMotif",
     "ProteinInteraction",
     "ProteinLigand",
+    "MSAJob",
 ]

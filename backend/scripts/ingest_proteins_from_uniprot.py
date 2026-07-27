@@ -342,7 +342,7 @@ def _extract_references(data: dict[str, Any]) -> list[dict[str, Any]]:
         citation = ref_entry.get("citation", {})
 
         # Only journal articles — skip submissions, patents, theses
-        ctype = citation.get("type", "").lower()
+        ctype = citation.get("citationType", "").lower()
         if "journal" not in ctype:
             continue
 

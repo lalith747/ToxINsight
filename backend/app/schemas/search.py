@@ -12,6 +12,7 @@ class SearchFilters(BaseModel):
     protein_family: Optional[str] = None
     taxonomic_family: Optional[str] = None
     has_experimental_structure: Optional[bool] = None
+    reviewed_only: Optional[bool] = None
     min_mw: Optional[float] = None
     max_mw: Optional[float] = None
 

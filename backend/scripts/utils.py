@@ -54,9 +54,9 @@ CRYSTALLIZATION_ARTIFACTS: frozenset[str] = frozenset({
 VENOM_FAMILY_PATTERNS: list[tuple[str, str, str]] = [
     (r"snake\s+venom\s+metallo\s*protease|svmp|metalloproteinase", "Snake Venom Metalloprotease", "SVMP"),
     (r"phospholipase\s+a2|pla2|phospholipase\s+a\(2\)", "Phospholipase A2", "PLA2"),
-    (r"snake\s+venom\s+serine\s+protease|svsp|serine\s+proteinase|thrombin.like|plasminogen\s+activator|prothrombin\s+activator|protein\s+c\s+activator", "Snake Venom Serine Protease", "SVSP"),
+    (r"snake\s+venom\s+serine\s+protease|svsp|serine\s+proteinase|thrombin.like|plasminogen\s+activator|prothrombin\s+activator|protein\s+c\s+activator|peptidase\s+s1", "Snake Venom Serine Protease", "SVSP"),
     (r"three.finger|3ftx|three-finger\s+toxin|3-finger", "Three-Finger Toxin", "3FTx"),
-    (r"c.type\s+lectin|snaclec|ctl", "C-type Lectin / Snaclec", "CTL"),
+    (r"c.type\s+lectin|snaclec|ctl|venom\s+lectin", "C-type Lectin / Snaclec", "CTL"),
     (r"crisp|cysteine.rich\s+secretory", "Cysteine-Rich Secretory Protein", "CRISP"),
     (r"l.amino\s+acid\s+oxidase|laao", "L-Amino Acid Oxidase", "LAAO"),
     (r"disintegrin", "Disintegrin", "DIS"),
@@ -73,6 +73,7 @@ VENOM_FAMILY_PATTERNS: list[tuple[str, str, str]] = [
     (r"phosphodiesterase|pde", "Phosphodiesterase", "PDE"),
     (r"acetylcholinesterase|ache", "Acetylcholinesterase", "AChE"),
     (r"nucleotidase", "5'-Nucleotidase", "5NUC"),
+    (r"peptidase\s+m1", "Peptidase M1", "M1"),
 ]
 
 

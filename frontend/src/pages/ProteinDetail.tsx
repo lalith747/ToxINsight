@@ -5,6 +5,25 @@ import { StructureViewer } from '../components/ui/StructureViewer';
 import AlphaFoldPanel from '../components/protein/AlphaFoldPanel';
 import ESMFoldPredictor from '../components/protein/ESMFoldPredictor';
 import StructureMetadata from '../components/protein/StructureMetadata';
+import Legend, { type LegendItem } from '../components/ui/Legend';
+
+const PROTEIN_DETAIL_LEGEND_ITEMS: LegendItem[] = [
+  // Symbols
+  { type: 'symbol', label: 'SWISS-PROT', description: 'Manually curated UniProt entry — highest reliability, reviewed by UniProt experts.' },
+  { type: 'symbol', label: 'TREMBL', description: 'Computationally annotated UniProt entry — not manually reviewed; treat with more caution.' },
+  { type: 'symbol', label: 'EXPERIMENTAL', description: 'Structure determined by experiment (X-ray, cryo-EM, NMR) and deposited in the PDB. Highest structural confidence.' },
+  { type: 'symbol', label: 'ALPHAFOLD', description: 'Structure predicted by AlphaFold 2. High accuracy for well-conserved regions; lower confidence (pLDDT < 70) in disordered regions.' },
+  { type: 'symbol', label: 'ESMFOLD', description: 'Structure predicted on-demand by ESMFold. Fast, single-sequence prediction — useful when no AlphaFold model exists.' },
+  // Physicochemical terms
+  { type: 'term', label: 'Mass (MW)', description: 'Molecular weight of the protein in Daltons (Da). Calculated from the amino acid sequence.' },
+  { type: 'term', label: 'pI', description: 'Isoelectric Point — the pH at which the protein carries no net electrical charge. Relevant for gel electrophoresis and solubility.' },
+  { type: 'term', label: 'GRAVY', description: 'Grand Average of Hydropathy — a measure of overall hydrophobicity. Positive values indicate a more hydrophobic (membrane-associated) protein; negative values indicate a more hydrophilic protein.' },
+  { type: 'term', label: 'Instability Index', description: 'A predicted measure of protein stability in solution. Values above 40 suggest the protein may be unstable in a test tube.' },
+  { type: 'term', label: 'Aliphatic Index', description: 'Relative volume occupied by aliphatic side chains (Ala, Val, Ile, Leu). Higher values are associated with increased thermostability.' },
+  // GO / reference terms
+  { type: 'term', label: 'GO Term', description: 'Gene Ontology term — a standardised annotation describing a protein\u2019s Molecular Function, Biological Process, or Cellular Component.' },
+  { type: 'term', label: 'DOI / PMID', description: 'Standard identifiers linking to the original published research. DOI is a persistent web link; PMID is a PubMed identifier.' },
+];
 
 type StructureTab = 'viewer' | 'esmfold';
 
@@ -132,6 +151,11 @@ export default function ProteinDetail() {
             </div>
             <h1 className="text-2xl font-bold tracking-tight leading-tight mb-3 break-words">{protein.name}</h1>
             <div className="flex flex-wrap gap-2">
+              {protein.reviewed ? (
+                <span className="badge-score bg-green-500 text-white font-bold tracking-wide">Swiss-Prot</span>
+              ) : (
+                <span className="badge-score bg-yellow-500 text-white font-bold tracking-wide">TrEMBL (Unreviewed)</span>
+              )}
               <span className="badge-score bg-white/20 text-white">{protein.family.name}</span>
               <span className="badge-score bg-white/20 text-white italic">{protein.species.scientific_name}</span>
               <span className="badge-score bg-white/20 text-white">{protein.length} AA</span>
@@ -366,17 +390,18 @@ export default function ProteinDetail() {
       <div className="card bg-slate-50 border-slate-200">
         <div className="card-body flex flex-col md:flex-row items-center justify-between gap-4 py-8 px-6">
           <div>
-            <h2 className="text-lg font-bold text-slate-800 mb-1">Computational Analysis</h2>
+            <h2 className="text-lg font-bold text-slate-800 mb-1">Structure and Structural Features</h2>
             <p className="text-sm text-slate-600">
               Run intensive 3D pocket predictions, structural similarity searches, and query interaction networks.
             </p>
           </div>
           <Link to={`/proteins/${protein.uniprot_id}/analysis`} className="btn-primary whitespace-nowrap px-6 py-3 shadow-md hover:shadow-lg transition-shadow">
-            Open Analysis Hub &rarr;
+            Open Structure &amp; Features &rarr;
           </Link>
         </div>
       </div>
 
+      <Legend items={PROTEIN_DETAIL_LEGEND_ITEMS} />
     </div>
   );
 }

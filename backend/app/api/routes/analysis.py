@@ -110,10 +110,12 @@ def process_all_analyses_background(db: Session, background_tasks: BackgroundTas
             logger.error(f"Error scheduling analysis for protein {p.id}: {e}")
 
 @router.post("/trigger-all")
-def trigger_all_analyses(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
-    """Triggers analysis for all proteins that haven't been started yet."""
-    background_tasks.add_task(process_all_analyses_background, db, background_tasks)
-    return {"message": "Global analysis sweep started in background."}
+def trigger_all_analyses():
+    """Disabled to prevent server thread-pool exhaustion."""
+    raise HTTPException(
+        status_code=400,
+        detail="Bulk analysis is disabled in the web UI to prevent server deadlocks. Please run 'python scripts/batch_analysis.py' from the terminal instead."
+    )
 
 @router.post("/{protein_id}")
 def run_full_analysis(protein_id: int, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):

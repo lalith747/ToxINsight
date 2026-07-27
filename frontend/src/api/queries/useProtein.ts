@@ -51,6 +51,7 @@ export interface ProteinDetail {
   name: string;
   function?: string;
   length: number;
+  reviewed: boolean;
   species: SpeciesResponse;
   family: FamilyResponse;
   sequence: string;

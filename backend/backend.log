@@ -1,0 +1,122 @@
+INFO:     Will watch for changes in these directories: ['/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [8209] using WatchFiles
+/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend/.venv/lib/python3.9/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+INFO:     Started server process [8212]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:63161 - "GET /api/v1/analysis/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63184 - "GET /api/v1/proteins/stats HTTP/1.1" 404 Not Found
+WARNING:  WatchFiles detected changes in 'app/api/routes/analysis.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8212]
+/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend/.venv/lib/python3.9/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+INFO:     Started server process [10498]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:63244 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63251 - "OPTIONS /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63244 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63249 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63250 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63251 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63260 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63265 - "GET /api/v1/proteins/P18619 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63265 - "GET /api/v1/structures/167/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63270 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63271 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63269 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63272 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'app/services/search_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10498]
+/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend/.venv/lib/python3.9/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+INFO:     Started server process [12846]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'scripts/test_search.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12846]
+/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend/.venv/lib/python3.9/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+INFO:     Started server process [13525]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app/services/search_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13525]
+/Users/tlalithkrishna/Downloads/venomscope-repo-2/backend/.venv/lib/python3.9/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+INFO:     Started server process [13707]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:63382 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63386 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63386 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63386 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63400 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63731 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63735 - "GET /api/v1/analysis/dashboard?skip=0&limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64353 - "GET /api/v1/proteins/P00598 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64353 - "GET /api/v1/analysis/pockets/21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64359 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64363 - "OPTIONS /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64359 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64363 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64361 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64362 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64376 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64380 - "GET /api/v1/proteins/P0DJE1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64380 - "GET /api/v1/structures/1788/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62423 - "GET /api/v1/proteins/P0DJE1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57328 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/v1/analysis/dashboard?skip=0&limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "OPTIONS /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57332 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57333 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "OPTIONS /api/v1/search/?skip=20&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "POST /api/v1/search/?skip=20&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "GET /api/v1/proteins/P0DJH3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57341 - "OPTIONS /api/v1/predict/structure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57341 - "POST /api/v1/predict/structure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57896 - "GET /api/v1/analysis/dashboard?skip=0&limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58393 - "GET /api/v1/analysis/dashboard?skip=50&limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52674 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52684 - "OPTIONS /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52683 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52682 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52681 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52684 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54961 - "OPTIONS /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54959 - "GET /api/v1/families/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54958 - "GET /api/v1/species/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54962 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54960 - "GET /api/v1/taxonomy/families HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54961 - "POST /api/v1/search/?skip=0&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "OPTIONS /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54965 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54967 - "GET /api/v1/stats/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54967 - "POST /api/v1/search/?skip=0&limit=5 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13707]
+INFO:     Stopping reloader process [8209]

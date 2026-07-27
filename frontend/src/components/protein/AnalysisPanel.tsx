@@ -596,7 +596,7 @@ export default function AnalysisPanel({ proteinId, uniprotId, taxonId }: Analysi
 
   return (
     <div className="card">
-      <div className="card-header">Computational Analysis</div>
+      <div className="card-header">Structure and Structural Features</div>
 
       {/* Tab Bar */}
       <div className="flex border-b border-gray-200 bg-white overflow-x-auto">

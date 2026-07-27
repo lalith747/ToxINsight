@@ -1,6 +1,12 @@
 import { useTaxonomyFamilies, useTaxonomyGenera } from '../api/queries/useTaxonomy';
 import { InfoTile } from '../components/ui/InfoTile';
 import { Link } from 'react-router-dom';
+import Legend, { type LegendItem } from '../components/ui/Legend';
+
+const TAXONOMY_LEGEND_ITEMS: LegendItem[] = [
+  { type: 'term', label: 'Family (Taxonomic)', description: 'An evolutionary classification grouping related snake species (e.g. Elapidae, Viperidae). Distinct from Protein Family.' },
+  { type: 'term', label: 'Genus', description: 'A taxonomic rank one level more specific than Family (e.g. Naja, Crotalus). All species in a genus share a common ancestor.' },
+];
 
 export default function TaxonomyBrowse() {
   const { data: families, isPending: familiesPending, isError: familiesIsError, error: familiesError } = useTaxonomyFamilies();
@@ -23,6 +29,7 @@ export default function TaxonomyBrowse() {
   }
 
   return (
+    <>
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       {/* Families Column */}
       <InfoTile title="Families">
@@ -91,5 +98,7 @@ export default function TaxonomyBrowse() {
         </div>
       </InfoTile>
     </div>
+    <Legend items={TAXONOMY_LEGEND_ITEMS} />
+    </>
   );
 }

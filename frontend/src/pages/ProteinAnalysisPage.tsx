@@ -38,7 +38,7 @@ export default function ProteinAnalysisPage() {
             &larr; Back to Protein Overview
           </Link>
           <h1 className="text-xl font-bold text-gray-900">
-            Computational Analysis: {protein.uniprot_id}
+            Structure and Structural Features: {protein.uniprot_id}
           </h1>
           <p className="text-xs text-gray-500 mt-1">{protein.name}</p>
         </div>

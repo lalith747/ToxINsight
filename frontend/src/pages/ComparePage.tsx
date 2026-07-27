@@ -5,21 +5,21 @@ import PropertyRadarChart from '../components/compare/PropertyRadarChart';
 import SequenceAlignment from '../components/compare/SequenceAlignment';
 import SideBySideMolstar from '../components/compare/SideBySideMolstar';
 import { ChevronRight } from 'lucide-react';
+import Legend, { type LegendItem } from '../components/ui/Legend';
+
+const COMPARE_LEGEND_ITEMS: LegendItem[] = [
+  { type: 'symbol', label: 'SWISS-PROT', description: 'Manually curated UniProt entry — highest reliability.' },
+  { type: 'symbol', label: 'TREMBL', description: 'Computationally annotated UniProt entry — not manually reviewed.' },
+  { type: 'term', label: 'Radar Chart', description: 'A visual comparison of multiple normalised physicochemical properties at once, shown as two overlapping polygon shapes. Larger area = higher overall values.' },
+  { type: 'term', label: 'Sequence Alignment', description: 'Needleman-Wunsch global pairwise alignment — aligns two full sequences end-to-end, penalising gaps. Best for comparing closely related proteins of similar length.' },
+  { type: 'term', label: 'pI', description: 'Isoelectric Point — the pH at which the protein carries no net electrical charge.' },
+  { type: 'term', label: 'GRAVY', description: 'Grand Average of Hydropathy — positive values indicate a more hydrophobic protein.' },
+];
 
 const P1_COLOR = '#2563eb';
 const P2_COLOR = '#ea580c';
 
-function StatRow({ label, v1, v2 }: { label: string; v1: string; v2: string }) {
-  return (
-    <>
-      <div className="px-3 py-2 text-xs font-bold text-gray-500 uppercase tracking-wide border-b border-gray-100 bg-gray-50">
-        {label}
-      </div>
-      <div className="px-3 py-2 text-sm text-gray-800 font-mono border-b border-gray-100">{v1}</div>
-      <div className="px-3 py-2 text-sm text-gray-800 font-mono border-b border-gray-100">{v2}</div>
-    </>
-  );
-}
+
 
 export default function ComparePage() {
   const [searchParams] = useSearchParams();
@@ -35,7 +35,7 @@ export default function ComparePage() {
   if (!id1 || !id2) {
     return (
       <div className="p-8 text-center bg-white border border-gray-300">
-        <h2 className="text-xl font-bold mb-4">Compare Proteins</h2>
+        <h2 className="text-xl font-bold mb-4">Pairwise Toxin Comparison</h2>
         <p className="text-gray-600 mb-6">Select two proteins from the Search page to compare them side-by-side.</p>
         <Link to="/search" className="bg-[var(--color-primary)] text-white px-4 py-2 font-bold hover:bg-blue-900 transition-colors">
           Go to Search
@@ -63,7 +63,7 @@ export default function ComparePage() {
       <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
         <Link to="/search" className="hover:text-[var(--color-primary)] hover:underline">Search</Link>
         <ChevronRight className="w-4 h-4" />
-        <span className="text-gray-900 font-bold">Compare: {p1.uniprot_id} vs {p2.uniprot_id}</span>
+        <span className="text-gray-900 font-bold">Pairwise Toxin Comparison: {p1.uniprot_id} vs {p2.uniprot_id}</span>
       </div>
 
       {/* ─── PROTEIN HEADER CARDS ─── */}
@@ -117,8 +117,8 @@ export default function ComparePage() {
         <SideBySideMolstar
           structureId1={p1.structure_id}
           structureId2={p2.structure_id}
-          format1={p1.structure_format}
-          format2={p2.structure_format}
+          format1={p1.structure_format || 'pdb'}
+          format2={p2.structure_format || 'pdb'}
           uniprotId1={p1.uniprot_id}
           uniprotId2={p2.uniprot_id}
           name1={p1.name}
@@ -136,6 +136,7 @@ export default function ComparePage() {
           name2={p2.uniprot_id}
         />
       </InfoTile>
+      <Legend items={COMPARE_LEGEND_ITEMS} />
     </div>
   );
 }

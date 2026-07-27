@@ -39,7 +39,7 @@ function InlinePDBViewer({ pdbContent }: { pdbContent: string }) {
   return (
     <div
       ref={containerRef}
-      className="w-full border border-gray-300"
+      className="w-full border border-gray-300 relative"
       style={{ height: '350px' }}
     />
   );

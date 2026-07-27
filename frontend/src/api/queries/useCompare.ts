@@ -15,6 +15,8 @@ export interface CompareSummary {
     instability_index: number | null;
     aliphatic_index: number | null;
     charge_at_ph7: number | null;
+    structure_id: number | null;
+    structure_format: string | null;
   };
   p2_data: {
     id: number;
@@ -29,6 +31,8 @@ export interface CompareSummary {
     instability_index: number | null;
     aliphatic_index: number | null;
     charge_at_ph7: number | null;
+    structure_id: number | null;
+    structure_format: string | null;
   };
 }
 

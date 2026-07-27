@@ -1,5 +1,5 @@
 import {
-  Radar, RadarChart, PolarGrid, PolarAngleAxis,
+  Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   ResponsiveContainer, Tooltip
 } from 'recharts';
 
@@ -39,8 +39,8 @@ function dynamicNormalize(v1: number | null, v2: number | null): [number, number
 const fmt = (val: number | null | undefined, decimals = 2) =>
   val != null ? val.toFixed(decimals) : 'N/A';
 
-const P1_COLOR = '#2563eb';
-const P2_COLOR = '#ea580c';
+const P1_COLOR = '#ef4444'; // Bright Red
+const P2_COLOR = '#eab308'; // Bright Yellow
 
 export default function PropertyRadarChart({ p1, p2 }: PropertyRadarChartProps) {
   const [massA, massB] = dynamicNormalize(p1.mass, p2.mass);
@@ -66,17 +66,17 @@ export default function PropertyRadarChart({ p1, p2 }: PropertyRadarChartProps) 
     if (!active || !payload?.length) return null;
     const d = payload[0].payload;
     return (
-      <div className="bg-white border border-gray-300 shadow-lg p-3 text-sm min-w-[180px] z-50">
-        <p className="font-bold text-gray-800 mb-2 border-b pb-1">{d.subject}</p>
+      <div className="bg-gray-900 border border-gray-700 shadow-2xl p-3 text-sm min-w-[180px] z-50 rounded text-gray-200">
+        <p className="font-bold text-white mb-2 border-b border-gray-700 pb-1">{d.subject}</p>
         <div className="flex items-center gap-2 mb-1">
           <span className="inline-block w-3 h-3 rounded-full flex-shrink-0" style={{ background: P1_COLOR }} />
-          <span className="text-gray-600 truncate">{p1Short}</span>
-          <span className="font-mono font-bold ml-auto">{d.rawA}</span>
+          <span className="truncate text-gray-300">{p1Short}</span>
+          <span className="font-mono font-bold ml-auto text-white">{d.rawA}</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-block w-3 h-3 rounded-full flex-shrink-0" style={{ background: P2_COLOR }} />
-          <span className="text-gray-600 truncate">{p2Short}</span>
-          <span className="font-mono font-bold ml-auto">{d.rawB}</span>
+          <span className="truncate text-gray-300">{p2Short}</span>
+          <span className="font-mono font-bold ml-auto text-white">{d.rawB}</span>
         </div>
       </div>
     );
@@ -84,50 +84,55 @@ export default function PropertyRadarChart({ p1, p2 }: PropertyRadarChartProps) 
 
   return (
     <div className="w-full flex flex-col">
-
-      {/* Legend */}
-      <div className="flex justify-center gap-8 mb-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-4 h-4 rounded-sm" style={{ background: P1_COLOR, opacity: 0.8 }} />
-          <span className="text-sm font-semibold text-gray-700 truncate max-w-[200px]">{p1.name}</span>
+      {/* Chart container with dark background matching reference */}
+      <div className="bg-[#111827] rounded-lg p-6 w-full flex flex-col items-center border border-gray-800 shadow-inner">
+        {/* Legend */}
+        <div className="flex justify-center gap-10 mb-4 w-full">
+          <div className="flex items-center gap-3">
+            <span className="inline-block w-4 h-4 rounded-full" style={{ background: P1_COLOR }} />
+            <span className="text-base font-semibold text-gray-200 truncate max-w-[300px]">{p1.name}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="inline-block w-4 h-4 rounded-full" style={{ background: P2_COLOR }} />
+            <span className="text-base font-semibold text-gray-200 truncate max-w-[300px]">{p2.name}</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-4 h-4 rounded-sm" style={{ background: P2_COLOR, opacity: 0.8 }} />
-          <span className="text-sm font-semibold text-gray-700 truncate max-w-[200px]">{p2.name}</span>
-        </div>
-      </div>
 
-      {/* Chart — large */}
-      <div style={{ width: '100%', height: 480 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <RadarChart cx="50%" cy="50%" outerRadius="80%" data={data}>
-            <PolarGrid gridType="polygon" stroke="#d1d5db" />
-            <PolarAngleAxis
-              dataKey="subject"
-              tick={{ fill: '#374151', fontSize: 13, fontWeight: 700 }}
-              tickLine={false}
-            />
-            <Radar
-              name={p1Short}
-              dataKey="A"
-              stroke={P1_COLOR}
-              fill={P1_COLOR}
-              fillOpacity={0.3}
-              strokeWidth={2.5}
-              dot={{ r: 5, fill: P1_COLOR, strokeWidth: 0 }}
-            />
-            <Radar
-              name={p2Short}
-              dataKey="B"
-              stroke={P2_COLOR}
-              fill={P2_COLOR}
-              fillOpacity={0.3}
-              strokeWidth={2.5}
-              dot={{ r: 5, fill: P2_COLOR, strokeWidth: 0 }}
-            />
-            <Tooltip content={<CustomTooltip />} />
-          </RadarChart>
-        </ResponsiveContainer>
+        {/* Chart — large */}
+        <div style={{ width: '100%', height: 600 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data}>
+              <PolarGrid gridType="polygon" stroke="#4b5563" strokeWidth={2.5} />
+              <PolarAngleAxis
+                dataKey="subject"
+                tick={{ fill: '#f3f4f6', fontSize: 16, fontWeight: 600 }}
+                tickLine={false}
+              />
+              <PolarRadiusAxis domain={[0, 1]} tick={false} axisLine={false} />
+              <Radar
+                name={p1Short}
+                dataKey="A"
+                stroke={P1_COLOR}
+                fill={P1_COLOR}
+                fillOpacity={0}
+                strokeWidth={3}
+                dot={{ r: 6, fill: P1_COLOR, strokeWidth: 0 }}
+                activeDot={{ r: 8, fill: P1_COLOR, strokeWidth: 0 }}
+              />
+              <Radar
+                name={p2Short}
+                dataKey="B"
+                stroke={P2_COLOR}
+                fill={P2_COLOR}
+                fillOpacity={0}
+                strokeWidth={3}
+                dot={{ r: 6, fill: P2_COLOR, strokeWidth: 0 }}
+                activeDot={{ r: 8, fill: P2_COLOR, strokeWidth: 0 }}
+              />
+              <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 }} />
+            </RadarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       {/* Raw value comparison table */}

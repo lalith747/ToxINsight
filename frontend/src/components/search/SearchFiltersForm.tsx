@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useSpeciesList, useProteinFamiliesList } from '../../api/queries/useSearch';
 import { useTaxonomyFamilies } from '../../api/queries/useTaxonomy';
+import SearchAutocomplete from './SearchAutocomplete';
 
 export default function SearchFiltersForm() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,6 +13,7 @@ export default function SearchFiltersForm() {
   const [proteinFamily, setProteinFamily] = useState(searchParams.get('protein_family') || '');
   const [taxonomicFamily, setTaxonomicFamily] = useState(searchParams.get('taxonomic_family') || '');
   const [hasStructure, setHasStructure] = useState(searchParams.get('has_experimental_structure') === 'true');
+  const [reviewedOnly, setReviewedOnly] = useState(searchParams.get('reviewed_only') === 'true');
   const [minMw, setMinMw] = useState(searchParams.get('min_mw') || '');
   const [maxMw, setMaxMw] = useState(searchParams.get('max_mw') || '');
 
@@ -27,6 +29,7 @@ export default function SearchFiltersForm() {
     setProteinFamily(searchParams.get('protein_family') || '');
     setTaxonomicFamily(searchParams.get('taxonomic_family') || '');
     setHasStructure(searchParams.get('has_experimental_structure') === 'true');
+    setReviewedOnly(searchParams.get('reviewed_only') === 'true');
     setMinMw(searchParams.get('min_mw') || '');
     setMaxMw(searchParams.get('max_mw') || '');
   }, [searchParams]);
@@ -39,6 +42,7 @@ export default function SearchFiltersForm() {
     if (proteinFamily) newParams.set('protein_family', proteinFamily);
     if (taxonomicFamily) newParams.set('taxonomic_family', taxonomicFamily);
     if (hasStructure) newParams.set('has_experimental_structure', 'true');
+    if (reviewedOnly) newParams.set('reviewed_only', 'true');
     if (minMw) newParams.set('min_mw', minMw);
     if (maxMw) newParams.set('max_mw', maxMw);
     
@@ -58,11 +62,10 @@ export default function SearchFiltersForm() {
     <form onSubmit={handleSubmit} className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto pr-2">
         <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">Keyword</label>
-        <input 
-          type="text" 
-          value={q} 
-          onChange={e => setQ(e.target.value)} 
-          placeholder="Name, UniProt ID, etc." 
+        <SearchAutocomplete
+          value={q}
+          onChange={setQ}
+          placeholder="Name, UniProt ID, etc."
           className={inputClass}
         />
 
@@ -104,6 +107,16 @@ export default function SearchFiltersForm() {
             className="w-4 h-4 rounded-none cursor-pointer"
           />
           Has 3D Structure
+        </label>
+
+        <label className="flex items-center gap-2 mt-2 cursor-pointer text-sm font-medium text-gray-700">
+          <input 
+            type="checkbox" 
+            checked={reviewedOnly} 
+            onChange={e => setReviewedOnly(e.target.checked)} 
+            className="w-4 h-4 rounded-none cursor-pointer"
+          />
+          Swiss-Prot (Reviewed) Only
         </label>
       </div>
 

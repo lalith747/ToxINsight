@@ -16,6 +16,7 @@ class ProteinSummary(BaseModel):
     name: str
     function: Optional[str] = None
     length: int
+    reviewed: bool = True
     species: SpeciesResponse
     family: FamilyResponse
 
