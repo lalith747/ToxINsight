@@ -9,6 +9,7 @@ import SequenceQuery from './pages/SequenceQuery'
 import ComparePage from './pages/ComparePage'
 import MSAPage from './pages/MSAPage'
 import Guide from './pages/Guide'
+import DistributionAtlas from './pages/DistributionAtlas'
 
 import Home from './pages/Home'
 
@@ -27,6 +28,7 @@ function App() {
           <Route path="compare" element={<ComparePage />} />
           <Route path="msa" element={<MSAPage />} />
           <Route path="guide" element={<Guide />} />
+          <Route path="atlas" element={<DistributionAtlas />} />
           <Route path="tools" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">Tools (Coming Soon)</div>} />
           <Route path="submit" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">Submit Data (Coming Soon)</div>} />
           <Route path="about" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">About ToxINsight (Coming Soon)</div>} />

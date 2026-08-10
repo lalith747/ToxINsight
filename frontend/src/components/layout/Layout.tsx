@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
-import { Database, Search, Library, Wrench, Activity, GitCompare, Dna, BookOpen, ChevronDown, ChevronRight } from 'lucide-react'
+import { Database, Search, Library, Wrench, Activity, GitCompare, Dna, BookOpen, ChevronDown, ChevronRight, Globe } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { apiClient } from '../../api/client'
 
@@ -62,6 +62,7 @@ export default function Layout() {
               <Link to="/guide" className={`${navLink('/guide')} font-bold`}>Guide</Link>
               <Link to="/taxonomy" className={navLink('/taxonomy')}>Browse</Link>
               <Link to="/search" className={navLink('/search')}>Search</Link>
+              <Link to="/atlas" className={navLink('/atlas')}>Atlas</Link>
               <Link to="/query/sequence" className={navLink('/query/sequence')}>BLAST</Link>
             </nav>
           </div>
@@ -160,6 +161,9 @@ export default function Layout() {
           </Link>
           <Link to="/guide" className={sideLink('/guide')}>
             <BookOpen className="w-4 h-4 shrink-0" /> Guide
+          </Link>
+          <Link to="/atlas" className={sideLink('/atlas')}>
+            <Globe className="w-4 h-4 shrink-0" /> Atlas
           </Link>
         </aside>
 
