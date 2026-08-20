@@ -36,13 +36,22 @@ def submit_folddisco_job_async(protein_id: int, file_path: str):
         )
         files = {"q": (os.path.basename(file_path), file_bytes)}
         
-        ticket_resp = requests.post(
-            f"{FOLDSEEK_BASE_URL}/ticket",
-            data=data,
-            files=files,
-            timeout=30
-        )
-        ticket_resp.raise_for_status()
+        max_ticket_retries = 3
+        for attempt in range(max_ticket_retries):
+            ticket_resp = requests.post(
+                f"{FOLDSEEK_BASE_URL}/ticket",
+                data=data,
+                files=files,
+                timeout=30
+            )
+            if ticket_resp.status_code == 429:
+                sleep_time = 30 * (attempt + 1)
+                logger.warning(f"Rate limit hit (429). Sleeping for {sleep_time} seconds before retry...")
+                time.sleep(sleep_time)
+                continue
+            ticket_resp.raise_for_status()
+            break
+            
         ticket_data = ticket_resp.json()
         
         ticket_id = ticket_data.get("id")

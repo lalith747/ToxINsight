@@ -10,6 +10,7 @@ import {
   Download,
   ArrowRight,
   BookOpen,
+  Globe,
 } from 'lucide-react';
 
 // ─── Section component ────────────────────────────────────────────────────────
@@ -134,7 +135,7 @@ export default function Guide() {
         icon={<User className="w-4 h-4" />}
         title="Protein Detail Page"
         href="/search"
-        whatItDoes="A complete profile for a single toxin entry — amino acid sequence, physicochemical properties, GO terms, literature references, 3D AlphaFold structure viewer, and links to all computational analyses."
+        whatItDoes="A complete profile for a single toxin entry — amino acid sequence, physicochemical properties, GO terms, literature references, 3D AlphaFold and Experimental structure viewers, binding pockets, structural motifs, interactions, and known ligands."
         howToUse={[
           'Reach this page by clicking any protein name in Search, Taxonomy, or BLAST results.',
           'Scroll through the tabbed sections: Overview, Sequence, Structure, GO Terms, References.',
@@ -208,6 +209,19 @@ export default function Guide() {
           'In the sidebar, click "Export FASTA" to download all matching sequences in FASTA format.',
           'Or click "Export CSV" to download the full metadata table (UniProt ID, name, species, mass, family, etc.).',
           'The export reflects whatever filters are currently active — no separate step needed.',
+        ]}
+      />
+
+      <GuideSection
+        number={9}
+        icon={<Globe className="w-4 h-4" />}
+        title="Distribution Atlas"
+        href="/atlas"
+        whatItDoes="Interactive global map showing the geographical distribution and species richness of 237 venomous snake species across 124 territories."
+        howToUse={[
+          'Click the Atlas link in the navigation bar.',
+          'Hover over any country to see its species count and top venomous families.',
+          'Use the toggle modes in the sidebar to view richness by species, family dominance, or specific countries.',
         ]}
       />
 

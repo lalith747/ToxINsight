@@ -52,17 +52,17 @@ export default function Layout() {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-background)]">
+    <div className="min-h-screen flex flex-col">
       {/* Top Navy Bar */}
-      <header className="bg-[var(--color-primary)] text-white">
-        <div className="max-w-7xl mx-auto px-4 h-12 flex items-center justify-between">
+      <header className="bg-[var(--color-primary)] text-white relative z-10">
+        <div className="max-w-[1600px] mx-auto px-4 lg:px-8 h-12 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link to="/" className="font-bold text-xl tracking-tight">ToxINsight</Link>
             <nav className="flex gap-4 text-sm font-medium">
+              <Link to="/atlas" className={navLink('/atlas')}>Atlas</Link>
               <Link to="/guide" className={`${navLink('/guide')} font-bold`}>Guide</Link>
               <Link to="/taxonomy" className={navLink('/taxonomy')}>Browse</Link>
               <Link to="/search" className={navLink('/search')}>Search</Link>
-              <Link to="/atlas" className={navLink('/atlas')}>Atlas</Link>
               <Link to="/query/sequence" className={navLink('/query/sequence')}>BLAST</Link>
             </nav>
           </div>
@@ -75,10 +75,10 @@ export default function Layout() {
       </header>
 
       {/* Secondary Grey Bar */}
-      <div className="bg-[#f0f0f0] border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-[#f0f0f0] border-b border-gray-300 relative z-10 shadow-sm">
+        <div className="max-w-[1600px] mx-auto px-4 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
           <form
-            className="flex-1 w-full max-w-2xl relative flex"
+            className="flex-1 w-full max-w-3xl relative flex"
             onSubmit={(e) => {
               e.preventDefault();
               const q = (e.currentTarget.elements.namedItem('q') as HTMLInputElement).value;
@@ -106,7 +106,7 @@ export default function Layout() {
       </div>
 
       {/* Main Container */}
-      <div className="flex-1 max-w-7xl mx-auto w-full flex gap-4 p-4">
+      <div className="flex-1 max-w-[1600px] mx-auto w-full flex gap-4 lg:gap-8 px-4 lg:px-8 py-4 lg:py-6">
         {/* Left Sidebar */}
         <aside className="w-48 shrink-0 flex flex-col gap-1">
 
@@ -159,11 +159,11 @@ export default function Layout() {
           <Link to="/query/sequence" className={sideLink('/query/sequence')}>
             <Wrench className="w-4 h-4 shrink-0" /> BLAST
           </Link>
-          <Link to="/guide" className={sideLink('/guide')}>
-            <BookOpen className="w-4 h-4 shrink-0" /> Guide
-          </Link>
           <Link to="/atlas" className={sideLink('/atlas')}>
             <Globe className="w-4 h-4 shrink-0" /> Atlas
+          </Link>
+          <Link to="/guide" className={sideLink('/guide')}>
+            <BookOpen className="w-4 h-4 shrink-0" /> Guide
           </Link>
         </aside>
 

@@ -9,6 +9,7 @@ from app.core.database import Base
 class StructureSource(str, enum.Enum):
     EXPERIMENTAL = "experimental"
     ALPHAFOLD = "alphafold"
+    ESMFOLD = "esmfold"
 
 
 class Structure(Base):

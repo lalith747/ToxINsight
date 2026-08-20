@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, ArrowRight, FlaskConical, Dna, Activity, Database, Globe, Box } from 'lucide-react';
+import { Search, ArrowRight, FlaskConical, Dna, Activity, Database, Globe, Box, Library } from 'lucide-react';
 import { useStats } from '../api/queries/useStats';
 import SearchAutocomplete from '../components/search/SearchAutocomplete';
+import toxinsightLogo from '../assets/toxinsight_logo.png';
 import FeatureMarquee from '../components/ui/FeatureMarquee';
 
 // ─── Stat Card ───────────────────────────────────────────────────────────────
@@ -84,24 +85,36 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col w-full max-w-5xl mx-auto py-8 px-4 gap-12">
-
+    <div className="flex flex-col w-full max-w-5xl mx-auto py-8 px-4 gap-12 relative">
+      
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="flex flex-col items-center text-center gap-3 mt-6">
-        <div className="inline-flex items-center gap-2 border border-[var(--color-primary)] border-opacity-30 bg-white px-3 py-1">
+        <div className="inline-flex items-center gap-2 border border-[var(--color-primary)] border-opacity-30 bg-white px-3 py-1 shadow-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] animate-pulse" />
           <span className="text-xs font-bold text-[var(--color-primary)] tracking-widest uppercase">
             Snake Venom Toxin Database
           </span>
         </div>
 
-        <h1 className="text-6xl font-extrabold text-gray-900 tracking-tight mt-2">
-          ToxIN<span className="text-[var(--color-primary)]">sight</span>
-        </h1>
+        <h1 className="sr-only">ToxINsight</h1>
+        <div className="-mx-4 w-[calc(100%+2rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] flex justify-center pointer-events-none relative">
+          <img
+            src={toxinsightLogo}
+            alt="ToxINsight — Snake Venom Toxin Database"
+            className="w-full object-contain"
+            style={{
+              mixBlendMode: 'multiply',
+              maxHeight: '500px',
+              transform: 'scale(1.65)',
+              marginTop: '-3rem',
+              marginBottom: '-8rem'
+            }}
+          />
+        </div>
 
-        <p className="max-w-2xl text-gray-500 leading-relaxed text-base mt-1">
+        <p className="max-w-2xl text-gray-700 leading-relaxed text-base mt-1">
           A comprehensive, research-oriented platform for the molecular exploration of venom biology.
-          Sequence repositories, structural data, interaction networks, and multi-layered analytical
+          Sequence repositories, experimental and AlphaFold 3D structures, interaction networks, geographical distributions, and multi-layered analytical
           tools — all in one place.
         </p>
 
@@ -202,7 +215,7 @@ export default function Home() {
             href="/search"
           />
           <CapabilityCard
-            icon={<Globe className="w-4 h-4" />}
+            icon={<Library className="w-4 h-4" />}
             title="Taxonomy Browser"
             description="Navigate the full taxonomic tree of 237 venomous species across Viperidae, Elapidae, Colubridae and more. Drill down to species-level protein inventories."
             href="/taxonomy"
@@ -212,6 +225,12 @@ export default function Home() {
             title="Structure Comparison"
             description="Select two proteins and view their 3D structures side-by-side, run pairwise sequence alignment, and compare physicochemical property radar charts."
             href="/compare"
+          />
+          <CapabilityCard
+            icon={<Globe className="w-4 h-4" />}
+            title="Distribution Atlas"
+            description="Explore an interactive global map detailing the geographic distribution of 237 venomous snake species across 124 countries and territories."
+            href="/atlas"
           />
         </div>
       </section>

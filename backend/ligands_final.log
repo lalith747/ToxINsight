@@ -1,0 +1,32 @@
+2026-08-19 13:56:00,407 INFO Cleared 2078 existing ligand rows
+2026-08-19 13:56:00,448 INFO Processing 2078 proteins (194 with PDB structures) using 10 workers...
+2026-08-19 13:56:21,689 INFO Progress: 100/2078 done, 0 with ligands so far
+2026-08-19 13:56:50,512 INFO Progress: 200/2078 done, 0 with ligands so far
+2026-08-19 13:56:50,967 INFO Progress: 300/2078 done, 0 with ligands so far
+2026-08-19 13:56:51,504 INFO Progress: 400/2078 done, 0 with ligands so far
+2026-08-19 13:56:52,027 INFO Progress: 500/2078 done, 0 with ligands so far
+2026-08-19 13:56:52,429 INFO Progress: 600/2078 done, 0 with ligands so far
+2026-08-19 13:56:52,956 INFO Progress: 700/2078 done, 0 with ligands so far
+2026-08-19 13:56:53,437 INFO Progress: 800/2078 done, 0 with ligands so far
+2026-08-19 13:56:53,876 INFO Progress: 900/2078 done, 0 with ligands so far
+2026-08-19 13:56:54,417 INFO Progress: 1000/2078 done, 0 with ligands so far
+2026-08-19 13:56:54,953 INFO Progress: 1100/2078 done, 0 with ligands so far
+2026-08-19 13:56:55,350 INFO Progress: 1200/2078 done, 0 with ligands so far
+2026-08-19 13:56:55,858 INFO Progress: 1300/2078 done, 0 with ligands so far
+2026-08-19 13:56:56,373 INFO Progress: 1400/2078 done, 0 with ligands so far
+2026-08-19 13:56:56,779 INFO Progress: 1500/2078 done, 0 with ligands so far
+2026-08-19 13:56:57,267 INFO Progress: 1600/2078 done, 0 with ligands so far
+2026-08-19 13:56:57,821 INFO Progress: 1700/2078 done, 0 with ligands so far
+2026-08-19 13:56:58,212 INFO Progress: 1800/2078 done, 0 with ligands so far
+2026-08-19 13:56:58,765 INFO Progress: 1900/2078 done, 0 with ligands so far
+2026-08-19 13:56:59,323 INFO Progress: 2000/2078 done, 0 with ligands so far
+2026-08-19 13:57:17,349 INFO 
+=== LIGANDS COMPLETE ===
+  Total proteins: 2078
+  With ligands: 0
+  No data: 2078
+3:57:17,349 INFO 
+=== LIGANDS COMPLETE ===
+  Total proteins: 2078
+  With ligands: 0
+  No data: 2078
