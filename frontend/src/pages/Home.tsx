@@ -259,16 +259,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Footer strip ─────────────────────────────────────────────────── */}
-      <footer className="border-t border-gray-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
-        <span>© {new Date().getFullYear()} ToxINsight · Snake Venom Toxin Database</span>
-        <div className="flex gap-4">
-          <Link to="/about" className="hover:text-gray-600 hover:underline">About</Link>
-          <Link to="/submit" className="hover:text-gray-600 hover:underline">Submit Data</Link>
-          <Link to="/search" className="hover:text-gray-600 hover:underline">Search</Link>
-        </div>
-      </footer>
-
     </div>
   );
 }

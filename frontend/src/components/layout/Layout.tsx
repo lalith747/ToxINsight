@@ -168,8 +168,25 @@ export default function Layout() {
         </aside>
 
         {/* Content Area */}
-        <main className="flex-1 min-w-0">
-          <Outlet />
+        <main className="flex-1 min-w-0 flex flex-col">
+          <div className="flex-1">
+            <Outlet />
+          </div>
+          
+          {/* Global Footer */}
+          <footer className="mt-auto border-t border-gray-200 bg-white py-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-sm text-gray-500">
+                © {new Date().getFullYear()} ToxINsight. All rights reserved.
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <span>Contact us:</span>
+                <a href="mailto:toxnsight@gmail.com" className="font-medium text-[var(--color-primary)] hover:underline">
+                  toxnsight@gmail.com
+                </a>
+              </div>
+            </div>
+          </footer>
         </main>
       </div>
     </div>
