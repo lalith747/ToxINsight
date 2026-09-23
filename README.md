@@ -1,79 +1,112 @@
-# ToxINsight
+<div align="center">
+  <img src="frontend/src/assets/toxinsight_logo.png" width="300" alt="ToxINsight Logo" />
 
-**Live Access:** [https://toxinsight.in/](https://toxinsight.in/)
+  <h1>ToxINsight</h1>
+  
+  <p>
+    <b>A Comprehensive Database & Analytical Platform for Snake Venom Proteins</b>
+  </p>
 
-ToxINsight is a comprehensive, research-grade bioinformatics web server and structured database dedicated to the molecular exploration of venom biology. The platform is designed for toxicologists, structural biologists, and pharmacologists who require a centralized repository to explore venomous snake toxin data with integrated, advanced analytical capabilities.
+  <p>
+    <a href="https://toxinsight.in/"><img src="https://img.shields.io/badge/Website-Live_at_toxinsight.in-success?style=for-the-badge&logo=google-chrome" alt="Live Website" /></a>
+  </p>
 
-## Overview
+  <p>
+    <img src="https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker" alt="Docker" />
+  </p>
+</div>
 
-ToxINsight consolidates and unifies protein sequence data, three-dimensional structural models, physicochemical properties, interaction networks, and literature references from leading global repositories into a single, cohesive interface. By integrating data from UniProt, the RCSB Protein Data Bank (PDB), AlphaFold Protein Structure Database, and others, ToxINsight provides structural coverage for over 98% of its entries.
+<br />
 
-The platform bridges the gap between raw sequencing data and structural biology by providing built-in tools for sequence alignment, binding pocket prediction, motif analysis, and interactive 3D visualization.
+ToxINsight is a research-grade bioinformatics web platform dedicated to the molecular exploration of venom biology. Designed for toxicologists, structural biologists, and pharmacologists, it consolidates protein sequence data, 3D structural models, physicochemical properties, interaction networks, and literature references into a single, highly interactive repository.
 
-## Key Features
+---
 
-- **Comprehensive Database:** Contains over 2,000 toxin protein entries spanning 237 venomous species.
-- **Structural Visualization:** Interactive 3D rendering of both experimentally determined (PDB) and computationally predicted (AlphaFold) structures directly within the browser using PDBe Molstar.
-- **Advanced Querying:** Perform full-text searches with filtering capabilities, or execute local BLAST-based sequence similarity queries.
-- **Sequence Alignment:** Submit protein sets for multiple sequence alignment powered by the EBI Clustal Omega API.
-- **Physicochemical Profiling:** Automated calculation of molecular weight, isoelectric point, GRAVY index, and instability index via Biopython.
-- **Structural Analysis:** Binding pocket predictions (DoGSite3) and structural motif identification (Foldseek/Folddisco).
-- **Network Interactions:** Integration of protein-protein interaction networks (STRING DB, IntAct) and small-molecule ligand binding data (BindingDB, ChEMBL).
-- **Geographic Distribution:** Interactive 3D atlas mapping species distribution across 124 countries and territories.
+## 🔬 Core Capabilities
 
-## Technology Stack
+ToxINsight bridges the gap between raw sequencing data and structural biology by integrating advanced bioinformatics tools directly into the browser.
 
-ToxINsight is built using a modern, scalable three-tier architecture.
+*   **Expansive Database:** Contains over **2,000 toxin entries** spanning **237 venomous species** (Viperidae, Elapidae, Colubridae).
+*   **Structural Coverage:** Achieves **>98% structural coverage** by unifying experimentally determined structures (RCSB PDB) with high-confidence AI predictions (AlphaFold DB).
+*   **Interactive 3D Visualization:** In-browser rendering of 3D structures and complexed ligands using the PDBe Molstar engine.
+*   **Sequence Homology:** Perform local BLAST-based sequence similarity queries to identify homologous toxins.
+*   **Multiple Sequence Alignment:** Perform structural and conservation analysis powered by the EBI Clustal Omega API.
+*   **Physicochemical Profiling:** Automated calculation of molecular weight, isoelectric point, GRAVY index, and instability metrics via Biopython.
+*   **Binding Pocket Prediction:** Computational detection of druggable binding cavities (volume, surface area, druggability score) using DoGSite3.
+*   **Interaction Networks:** Comprehensive integration of protein-protein interactions (STRING DB, IntAct) and small-molecule binding affinities (BindingDB, ChEMBL).
 
-**Frontend:**
-- Developed using **React 19 (TypeScript)** and **Vite**.
-- Styled with **TailwindCSS v4** for a responsive, research-focused user interface.
-- Client-side data fetching and server-state management via **TanStack React Query v5**.
-- 3D protein structure visualization powered by the **PDBe Molstar** plugin.
+## 🛠️ Technology Architecture
 
-**Backend:**
-- Developed in **Python** using the **FastAPI** framework and served via **Uvicorn**.
-- Exposes a robust RESTful API for all data transactions.
-- Data validation and serialization handled by **Pydantic v2**.
+ToxINsight utilizes a robust, scalable three-tier architecture containerized for deployment.
 
-**Database:**
-- Relational data model implemented on **PostgreSQL 16**.
-- Database interactions managed via **SQLAlchemy 2.0** ORM.
-- Schema migrations controlled using **Alembic**.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Frontend</h3>
+      <ul>
+        <li><b>React 19 & TypeScript</b></li>
+        <li><b>Vite</b> build engine</li>
+        <li><b>TailwindCSS v4</b> styling</li>
+        <li><b>TanStack Query</b> state</li>
+        <li><b>PDBe Molstar</b> 3D viewer</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h3>Backend</h3>
+      <ul>
+        <li><b>Python 3.11+</b></li>
+        <li><b>FastAPI</b> framework</li>
+        <li><b>Pydantic v2</b> validation</li>
+        <li><b>Biopython</b> pipelines</li>
+        <li><b>Uvicorn</b> ASGI server</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h3>Database</h3>
+      <ul>
+        <li><b>PostgreSQL 16</b></li>
+        <li><b>SQLAlchemy 2.0</b> ORM</li>
+        <li><b>Alembic</b> migrations</li>
+        <li><b>Docker</b> containerization</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-**Infrastructure & Pipelines:**
-- Containerized using **Docker** and orchestrated via **Docker Compose**.
-- Complex data ingestion, enrichment, and synchronization tasks are handled through modular Python pipelines.
+## 🌐 Data Integrations
 
-## Data Sources
+The platform systematically aggregates and cross-references data from authoritative scientific resources:
 
-The platform aggregates and cross-references data from multiple authoritative scientific resources:
-- **UniProt:** Primary sequence data, taxonomy, functional annotations, and Gene Ontology (GO) terms.
-- **RCSB PDB:** Experimental 3D structures and complexed ligand coordinates.
-- **AlphaFold DB:** Predicted structural models and per-residue pLDDT confidence scores.
-- **ProteinsPlus (DoGSite3):** Binding pocket predictions and druggability scoring.
-- **Foldseek:** Structural motif similarity searches.
-- **STRING DB & IntAct:** Protein-protein interaction networks.
-- **BindingDB & ChEMBL:** Ligand binding affinities and bioactivity data.
+*   **UniProt:** Primary sequence data, taxonomy, functional annotations, and Gene Ontology (GO) terms.
+*   **RCSB PDB:** Experimental 3D structures, resolution metrics, and ligand coordinates.
+*   **AlphaFold DB:** Predicted structural models accompanied by per-residue pLDDT confidence scores.
+*   **ProteinsPlus (DoGSite3):** Binding pocket predictions.
+*   **Foldseek:** Fast, structural motif similarity searches.
+*   **STRING DB & IntAct:** Protein-protein interaction networks and confidence scoring.
+*   **BindingDB & ChEMBL:** Ligand binding affinities (Kd/Ki) and bioactivity measurements.
 
-## Local Setup Instructions
+## 🚀 Local Development Setup
 
-For development or local deployment, ToxINsight can be run using Docker.
+To run ToxINsight locally via Docker:
 
-1. Clone the repository:
+1. **Clone the repository**
    ```bash
    git clone https://github.com/lalith747/ToxINsight.git
    cd ToxINsight
    ```
 
-2. Initialize the backend environment:
+2. **Start the database**
    ```bash
    cd backend
    cp .env.example .env
    docker-compose up -d
    ```
 
-3. Set up the Python environment:
+3. **Initialize the backend**
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
@@ -82,16 +115,16 @@ For development or local deployment, ToxINsight can be run using Docker.
    uvicorn app.main:app --reload
    ```
 
-4. Initialize the frontend development server:
+4. **Initialize the frontend**
    ```bash
    cd ../frontend
    npm install
    npm run dev
    ```
 
-5. Access the application in your browser at `http://localhost:5173`.
+*The application will be available at `http://localhost:5173`.*
 
-## Contact
-
-For inquiries, feature requests, or data submissions, please contact:
-**toxnsight@gmail.com**
+---
+<div align="center">
+  <p>For inquiries, feature requests, or data submissions, please contact: <b>toxnsight@gmail.com</b></p>
+</div>
