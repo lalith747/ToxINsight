@@ -89,40 +89,7 @@ The platform systematically aggregates and cross-references data from authoritat
 *   **STRING DB & IntAct:** Protein-protein interaction networks and confidence scoring.
 *   **BindingDB & ChEMBL:** Ligand binding affinities (Kd/Ki) and bioactivity measurements.
 
-## 🚀 Local Development Setup
 
-To run ToxINsight locally via Docker:
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/lalith747/ToxINsight.git
-   cd ToxINsight
-   ```
-
-2. **Start the database**
-   ```bash
-   cd backend
-   cp .env.example .env
-   docker-compose up -d
-   ```
-
-3. **Initialize the backend**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   alembic upgrade head
-   uvicorn app.main:app --reload
-   ```
-
-4. **Initialize the frontend**
-   ```bash
-   cd ../frontend
-   npm install
-   npm run dev
-   ```
-
-*The application will be available at `http://localhost:5173`.*
 
 ---
 <div align="center">
