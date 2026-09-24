@@ -33,3 +33,4 @@ backend/data/exports/
 
 # Keep the CSV mapping template (it's small and should be versioned)
 !backend/data/mapping/pdb_uniprot_map.csv
+ToxINsight_Final.zip
