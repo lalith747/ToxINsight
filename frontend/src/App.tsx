@@ -10,7 +10,7 @@ import ComparePage from './pages/ComparePage'
 import MSAPage from './pages/MSAPage'
 import Guide from './pages/Guide'
 import DistributionAtlas from './pages/DistributionAtlas'
-
+import Workspace from './pages/Workspace'
 import Home from './pages/Home'
 
 function App() {
@@ -32,6 +32,7 @@ function App() {
           <Route path="tools" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">Tools (Coming Soon)</div>} />
           <Route path="submit" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">Submit Data (Coming Soon)</div>} />
           <Route path="about" element={<div className="p-8 text-center text-gray-500 bg-white border border-gray-300 shadow-sm mt-4">About ToxINsight (Coming Soon)</div>} />
+          <Route path="workspace" element={<Workspace />} />
         </Route>
       </Routes>
     </BrowserRouter>

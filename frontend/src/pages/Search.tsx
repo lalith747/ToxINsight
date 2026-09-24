@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Dna } from 'lucide-react';
+import { Dna, Bookmark, BookmarkCheck } from 'lucide-react';
 import { useSearch, type SearchFilters } from '../api/queries/useSearch';
 import { InfoTile } from '../components/ui/InfoTile';
 import SearchFiltersForm from '../components/search/SearchFiltersForm';
 import BulkExportWidget from '../components/search/BulkExportWidget';
 import Legend, { type LegendItem } from '../components/ui/Legend';
+import { useWorkspace } from '../context/WorkspaceContext';
 
 const SEARCH_LEGEND_ITEMS: LegendItem[] = [
   { type: 'symbol', label: 'SWISS-PROT', description: 'Manually curated entry — highest reliability, reviewed by UniProt experts.' },
@@ -25,6 +26,7 @@ export default function Search() {
   const navigate = useNavigate();
   const [selectedProteins, setSelectedProteins] = useState<number[]>([]);
   const [pageSize, setPageSize] = useState<number>(25);
+  const { saveProtein, removeProtein, isSaved } = useWorkspace();
 
   const handleSelect = (id: number) => {
     setSelectedProteins(prev => {
@@ -146,7 +148,8 @@ export default function Search() {
                   <th className="p-2 border-r border-gray-300">Name</th>
                   <th className="p-2 border-r border-gray-300">Species</th>
                   <th className="p-2 border-r border-gray-300">Family</th>
-                  <th className="p-2 text-right">Length (AA)</th>
+                  <th className="p-2 border-r border-gray-300 text-right">Length (AA)</th>
+                  <th className="p-2 w-10 text-center" title="Save to Workspace">Save</th>
                 </tr>
               </thead>
               <tbody>
@@ -182,7 +185,36 @@ export default function Search() {
                     </td>
                     <td className="p-2 border-r border-gray-300 italic">{protein.species.scientific_name}</td>
                     <td className="p-2 border-r border-gray-300 text-xs">{protein.family.name}</td>
-                    <td className="p-2 text-right font-medium">{protein.length}</td>
+                    <td className="p-2 border-r border-gray-300 text-right font-medium">{protein.length}</td>
+                    <td className="p-2 text-center">
+                      <button
+                        onClick={() => {
+                          if (isSaved(protein.id)) {
+                            removeProtein(protein.id, 'default');
+                          } else {
+                            saveProtein({
+                              id: protein.id,
+                              uniprot_id: protein.uniprot_id,
+                              name: protein.name,
+                              species_scientific_name: protein.species.scientific_name,
+                              family_name: protein.family.name,
+                              family_code: protein.family.code,
+                              sequence_length: protein.length,
+                            });
+                          }
+                        }}
+                        title={isSaved(protein.id) ? 'Remove from Workspace' : 'Save to Workspace'}
+                        className={`p-1 rounded transition-colors ${
+                          isSaved(protein.id)
+                            ? 'text-[var(--color-primary)] hover:text-red-500'
+                            : 'text-gray-300 hover:text-[var(--color-primary)]'
+                        }`}
+                      >
+                        {isSaved(protein.id)
+                          ? <BookmarkCheck className="w-4 h-4" />
+                          : <Bookmark className="w-4 h-4" />}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -242,6 +274,25 @@ export default function Search() {
           >
             Clear selection
           </button>
+          <div className="border-t border-gray-200 w-full pt-2">
+            <button
+              onClick={() => {
+                const toSave = results?.items.filter(p => selectedProteins.includes(p.id)) ?? [];
+                toSave.forEach(p => saveProtein({
+                  id: p.id,
+                  uniprot_id: p.uniprot_id,
+                  name: p.name,
+                  species_scientific_name: p.species.scientific_name,
+                  family_name: p.family.name,
+                  family_code: p.family.code,
+                  sequence_length: p.length,
+                }));
+              }}
+              className="flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-[var(--color-primary)] w-full py-1 transition-colors"
+            >
+              <Bookmark className="w-3.5 h-3.5" /> Save all to Workspace
+            </button>
+          </div>
         </div>
       )}
 

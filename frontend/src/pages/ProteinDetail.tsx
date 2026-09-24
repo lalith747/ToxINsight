@@ -6,6 +6,9 @@ import AlphaFoldPanel from '../components/protein/AlphaFoldPanel';
 import ESMFoldPredictor from '../components/protein/ESMFoldPredictor';
 import StructureMetadata from '../components/protein/StructureMetadata';
 import Legend, { type LegendItem } from '../components/ui/Legend';
+import { useWorkspace } from '../context/WorkspaceContext';
+import { Bookmark, BookmarkCheck, FileText } from 'lucide-react';
+import { generateProteinReport } from '../utils/generateReport';
 
 const PROTEIN_DETAIL_LEGEND_ITEMS: LegendItem[] = [
   // Symbols
@@ -71,6 +74,53 @@ function SequenceDisplay({ sequence }: { sequence: string }) {
         ))}
       </div>
       <p className="text-xs text-gray-400 mt-1">{sequence.length} amino acids</p>
+    </div>
+  );
+}
+
+// ── Save to Workspace button ──────────────────────────────────────────────────
+function SaveButton({ protein }: { protein: any }) {
+  const { saveProtein, removeProtein, isSaved, getCollectionsForProtein } = useWorkspace();
+  const saved = isSaved(protein.id);
+  const [showMenu, setShowMenu] = useState(false);
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => {
+          if (saved) {
+            const cols = getCollectionsForProtein(protein.id);
+            cols.forEach(c => removeProtein(protein.id, c.id));
+          } else {
+            saveProtein({
+              id: protein.id,
+              uniprot_id: protein.uniprot_id,
+              name: protein.name,
+              species_scientific_name: protein.species.scientific_name,
+              family_name: protein.family?.name ?? null,
+              family_code: protein.family?.code ?? null,
+              sequence_length: protein.length,
+            });
+            setShowMenu(true);
+            setTimeout(() => setShowMenu(false), 2000);
+          }
+        }}
+        className={`btn-secondary text-xs flex items-center gap-1 transition-colors ${
+          saved
+            ? 'border-green-400 text-green-300 hover:bg-red-900/20 hover:border-red-400 hover:text-red-300'
+            : 'border-white/40 text-white hover:bg-white/10'
+        }`}
+        title={saved ? 'Remove from Workspace' : 'Save to Workspace'}
+      >
+        {saved
+          ? <><BookmarkCheck className="w-3.5 h-3.5" /> Saved</>
+          : <><Bookmark className="w-3.5 h-3.5" /> Save</>}
+      </button>
+      {showMenu && (
+        <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 shadow-lg px-3 py-2 text-xs text-gray-700 font-medium whitespace-nowrap z-50">
+          Saved to Workspace
+        </div>
+      )}
     </div>
   );
 }
@@ -168,7 +218,7 @@ export default function ProteinDetail() {
           </div>
 
           {/* Quick download actions */}
-          <div className="flex gap-2 flex-shrink-0">
+          <div className="flex gap-2 flex-shrink-0 flex-wrap">
             <button onClick={handleFastaDownload} className="btn-secondary text-xs border-white/40 text-white hover:bg-white/10">
               ↓ FASTA
             </button>
@@ -177,6 +227,14 @@ export default function ProteinDetail() {
                 ↓ Structure
               </button>
             )}
+            <button
+              onClick={() => generateProteinReport(protein)}
+              className="btn-secondary text-xs border-white/40 text-white hover:bg-white/10 flex items-center gap-1"
+              title="Generate PDF Report"
+            >
+              <FileText className="w-3.5 h-3.5" /> Report
+            </button>
+            <SaveButton protein={protein} />
           </div>
         </div>
       </div>

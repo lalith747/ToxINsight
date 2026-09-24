@@ -1,11 +1,13 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
-import { Database, Search, Library, Wrench, Activity, GitCompare, Dna, BookOpen, ChevronDown, ChevronRight, Globe } from 'lucide-react'
+import { Database, Search, Library, Wrench, Activity, GitCompare, Dna, BookOpen, ChevronDown, ChevronRight, Globe, Bookmark } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { apiClient } from '../../api/client'
+import { useWorkspace } from '../../context/WorkspaceContext'
 
 export default function Layout() {
   const [stats, setStats] = useState<{ total_proteins: number; total_structures: number } | null>(null);
   const location = useLocation();
+  const { totalSaved } = useWorkspace();
 
   // Search group is expanded when on /search, /compare, or /msa
   const searchGroupPaths = ['/search', '/compare', '/msa'];
@@ -164,6 +166,14 @@ export default function Layout() {
           </Link>
           <Link to="/guide" className={sideLink('/guide')}>
             <BookOpen className="w-4 h-4 shrink-0" /> Guide
+          </Link>
+          <Link to="/workspace" className={`${sideLink('/workspace')} relative`}>
+            <Bookmark className="w-4 h-4 shrink-0" /> Workspace
+            {totalSaved > 0 && (
+              <span className="ml-auto text-[10px] font-bold bg-white/20 text-white px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none">
+                {totalSaved > 99 ? '99+' : totalSaved}
+              </span>
+            )}
           </Link>
         </aside>
 
