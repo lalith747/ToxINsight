@@ -34,3 +34,17 @@ backend/data/exports/
 # Keep the CSV mapping template (it's small and should be versioned)
 !backend/data/mapping/pdb_uniprot_map.csv
 ToxINsight_Final.zip
+
+# US-align compiled binary and source (compiled locally)
+backend/bin/USalign.cpp
+backend/bin/usalign_help.txt
+# Backend log files
+backend/uvicorn.log
+backend/backend.log
+backend/main.py.bak
+backend/app/main.py.bak
+# DB dumps
+backend/venomscope.db
+backend/venomscope_db_dump.sql
+cloudflared.deb
+test_molstar.js

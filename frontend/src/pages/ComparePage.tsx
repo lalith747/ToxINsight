@@ -1,5 +1,5 @@
 import { useSearchParams, Link } from 'react-router-dom';
-import { useCompareSummary, useCompareSequence } from '../api/queries/useCompare';
+import { useCompareSummary, useCompareSequence, useSuperimpose } from '../api/queries/useCompare';
 import { InfoTile } from '../components/ui/InfoTile';
 import PropertyRadarChart from '../components/compare/PropertyRadarChart';
 import SequenceAlignment from '../components/compare/SequenceAlignment';
@@ -31,6 +31,7 @@ export default function ComparePage() {
 
   const { data: summary, isPending: summaryPending, isError: summaryError } = useCompareSummary(id1, id2);
   const { data: sequence, isPending: sequencePending, isError: sequenceError } = useCompareSequence(id1, id2);
+  const { data: superimpose, isPending: superimposePending } = useSuperimpose(id1, id2);
 
   if (!id1 || !id2) {
     return (
@@ -115,6 +116,8 @@ export default function ComparePage() {
       {/* ─── 3D STRUCTURES (FULL WIDTH) ─── */}
       <InfoTile title="3D Structural Comparison">
         <SideBySideMolstar
+          id1={id1!}
+          id2={id2!}
           structureId1={p1.structure_id}
           structureId2={p2.structure_id}
           format1={p1.structure_format || 'pdb'}
@@ -123,6 +126,8 @@ export default function ComparePage() {
           uniprotId2={p2.uniprot_id}
           name1={p1.name}
           name2={p2.name}
+          superimposeData={superimpose}
+          superimposePending={superimposePending}
         />
       </InfoTile>
 

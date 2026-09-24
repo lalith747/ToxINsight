@@ -4,7 +4,10 @@ from app.core.database import get_db
 from app.models.protein import Protein
 from Bio import Align
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
+import os
+from fastapi.responses import Response
+from app.services.structure_compare import run_usalign, generate_superposed_pdb
 
 router = APIRouter(prefix="/api/v1/compare", tags=["compare"])
 
@@ -116,3 +119,83 @@ def compare_summary(id1: int, id2: int, db: Session = Depends(get_db)):
         p1_data=serialize_protein(p1),
         p2_data=serialize_protein(p2)
     )
+
+class SuperimposeResponse(BaseModel):
+    rmsd: Optional[float]
+    tm_score_1: Optional[float]
+    tm_score_2: Optional[float]
+    seq1_aligned: str
+    match_string: str
+    seq2_aligned: str
+    matrix: List[List[float]]
+
+@router.get("/superimpose", response_model=SuperimposeResponse)
+def compare_structure(id1: int, id2: int, db: Session = Depends(get_db)):
+    """
+    Perform 3D structure superimposition using US-align.
+    Returns the transformation matrix required to map Structure 1 onto Structure 2.
+    """
+    p1 = db.query(Protein).options(selectinload(Protein.structures)).filter(Protein.id == id1).first()
+    p2 = db.query(Protein).options(selectinload(Protein.structures)).filter(Protein.id == id2).first()
+
+    if not p1 or not p2:
+        raise HTTPException(status_code=404, detail="One or both proteins not found")
+        
+    if not p1.structures or not p2.structures:
+        raise HTTPException(status_code=400, detail="One or both proteins lack 3D structure data")
+
+    # Use the first available structure for each
+    s1 = p1.structures[0]
+    s2 = p2.structures[0]
+
+    if not s1.file_path or not s2.file_path:
+        raise HTTPException(status_code=500, detail="Structure files are missing on the server")
+
+    # Resolve paths (if they are relative, assume they are relative to backend root)
+    backend_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    p1_path = s1.file_path if os.path.isabs(s1.file_path) else os.path.join(backend_root, s1.file_path)
+    p2_path = s2.file_path if os.path.isabs(s2.file_path) else os.path.join(backend_root, s2.file_path)
+
+    try:
+        result = run_usalign(p1_path, p2_path)
+        return SuperimposeResponse(**result)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/superimpose/download")
+def download_superposed_structure(id1: int, id2: int, db: Session = Depends(get_db)):
+    """
+    Returns a PDB file containing both structures superimposed using the US-align matrix.
+    """
+    p1 = db.query(Protein).options(selectinload(Protein.structures)).filter(Protein.id == id1).first()
+    p2 = db.query(Protein).options(selectinload(Protein.structures)).filter(Protein.id == id2).first()
+
+    if not p1 or not p2:
+        raise HTTPException(status_code=404, detail="One or both proteins not found")
+        
+    if not p1.structures or not p2.structures:
+        raise HTTPException(status_code=400, detail="One or both proteins lack 3D structure data")
+
+    s1 = p1.structures[0]
+    s2 = p2.structures[0]
+
+    if not s1.file_path or not s2.file_path:
+        raise HTTPException(status_code=500, detail="Structure files are missing on the server")
+
+    backend_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    p1_path = s1.file_path if os.path.isabs(s1.file_path) else os.path.join(backend_root, s1.file_path)
+    p2_path = s2.file_path if os.path.isabs(s2.file_path) else os.path.join(backend_root, s2.file_path)
+
+    try:
+        # Run USalign to get the matrix
+        result = run_usalign(p1_path, p2_path)
+        matrix = result["matrix"]
+        
+        # Apply matrix and merge
+        pdb_content = generate_superposed_pdb(p1_path, p2_path, matrix)
+        
+        return Response(content=pdb_content, media_type="text/plain")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
