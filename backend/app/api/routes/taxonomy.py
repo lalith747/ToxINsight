@@ -39,13 +39,14 @@ def get_taxonomic_families(db: Session = Depends(get_db)):
     """Return a list of all taxonomic families with their species and protein counts."""
     results = (
         db.query(
-            func.coalesce(Species.taxonomic_family, "Unclassified Family").label("name"),
+            Species.taxonomic_family.label("name"),
             func.count(Species.id.distinct()).label("species_count"),
             func.count(Protein.id.distinct()).label("protein_count")
         )
         .outerjoin(Protein, Protein.species_id == Species.id)
-        .group_by(func.coalesce(Species.taxonomic_family, "Unclassified Family"))
-        .order_by(func.coalesce(Species.taxonomic_family, "Unclassified Family"))
+        .filter(Species.taxonomic_family.isnot(None))
+        .group_by(Species.taxonomic_family)
+        .order_by(Species.taxonomic_family)
         .all()
     )
     return results
@@ -54,24 +55,17 @@ def get_taxonomic_families(db: Session = Depends(get_db)):
 @router.get("/families/{family_name}", response_model=TaxonomyGroupDetail)
 def get_taxonomic_family_detail(family_name: str, db: Session = Depends(get_db)):
     """Return details and species for a specific taxonomic family."""
-    if family_name.lower() == "unclassified family":
-        species_list = (
-            db.query(Species)
-            .filter(Species.taxonomic_family.is_(None))
-            .order_by(Species.scientific_name)
-            .all()
-        )
-        proper_name = "Unclassified Family"
-    else:
-        species_list = (
-            db.query(Species)
-            .filter(Species.taxonomic_family.ilike(family_name))
-            .order_by(Species.scientific_name)
-            .all()
-        )
-        if not species_list:
-            raise HTTPException(status_code=404, detail="Taxonomic family not found")
-        proper_name = species_list[0].taxonomic_family
+    species_list = (
+        db.query(Species)
+        .filter(Species.taxonomic_family.ilike(family_name))
+        .order_by(Species.scientific_name)
+        .all()
+    )
+    if not species_list:
+        raise HTTPException(status_code=404, detail="Taxonomic family not found")
+    
+    # We use the properly cased name from the first match
+    proper_name = species_list[0].taxonomic_family
     return {"name": proper_name, "species": species_list}
 
 
@@ -80,13 +74,14 @@ def get_taxonomic_genera(db: Session = Depends(get_db)):
     """Return a list of all genera with their species and protein counts."""
     results = (
         db.query(
-            func.coalesce(Species.genus, "Unclassified Genus").label("name"),
+            Species.genus.label("name"),
             func.count(Species.id.distinct()).label("species_count"),
             func.count(Protein.id.distinct()).label("protein_count")
         )
         .outerjoin(Protein, Protein.species_id == Species.id)
-        .group_by(func.coalesce(Species.genus, "Unclassified Genus"))
-        .order_by(func.coalesce(Species.genus, "Unclassified Genus"))
+        .filter(Species.genus.isnot(None))
+        .group_by(Species.genus)
+        .order_by(Species.genus)
         .all()
     )
     return results
@@ -95,24 +90,16 @@ def get_taxonomic_genera(db: Session = Depends(get_db)):
 @router.get("/genera/{genus_name}", response_model=TaxonomyGroupDetail)
 def get_taxonomic_genus_detail(genus_name: str, db: Session = Depends(get_db)):
     """Return details and species for a specific genus."""
-    if genus_name.lower() == "unclassified genus":
-        species_list = (
-            db.query(Species)
-            .filter(Species.genus.is_(None))
-            .order_by(Species.scientific_name)
-            .all()
-        )
-        proper_name = "Unclassified Genus"
-    else:
-        species_list = (
-            db.query(Species)
-            .filter(Species.genus.ilike(genus_name))
-            .order_by(Species.scientific_name)
-            .all()
-        )
-        if not species_list:
-            raise HTTPException(status_code=404, detail="Genus not found")
-        proper_name = species_list[0].genus
+    species_list = (
+        db.query(Species)
+        .filter(Species.genus.ilike(genus_name))
+        .order_by(Species.scientific_name)
+        .all()
+    )
+    if not species_list:
+        raise HTTPException(status_code=404, detail="Genus not found")
+    
+    proper_name = species_list[0].genus
     return {"name": proper_name, "species": species_list}
 
 
@@ -132,6 +119,8 @@ def get_taxonomy_tree(db: Session = Depends(get_db)):
             func.count(Protein.id).label("protein_count")
         )
         .outerjoin(Protein, Protein.species_id == Species.id)
+        .filter(Species.taxonomic_family.isnot(None))
+        .filter(Species.genus.isnot(None))
         .group_by(Species.id)
         .order_by(Species.taxonomic_family, Species.genus, Species.scientific_name)
         .all()
@@ -143,8 +132,8 @@ def get_taxonomy_tree(db: Session = Depends(get_db)):
     family_map: dict = OrderedDict()
 
     for row in rows:
-        fam = row.taxonomic_family or "Unclassified Family"
-        gen = row.genus or "Unclassified Genus"
+        fam = row.taxonomic_family
+        gen = row.genus
         pcount = row.protein_count or 0
 
         if fam not in family_map:

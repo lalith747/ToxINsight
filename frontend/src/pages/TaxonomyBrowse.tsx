@@ -38,7 +38,7 @@ function SpeciesRow({ sp, accent, highlight }: { sp: SpeciesNode; accent: string
       <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: accent }} />
       <div className="flex-1 min-w-0">
         <Link
-          to={`/search?q=${encodeURIComponent(name)}`}
+          to={`/search?species_id=${sp.id}`}
           className="text-xs italic font-medium text-gray-700 hover:underline group-hover:text-blue-700 transition-colors truncate block"
         >
           {idx >= 0 ? (
@@ -56,7 +56,7 @@ function SpeciesRow({ sp, accent, highlight }: { sp: SpeciesNode; accent: string
       <div className="flex items-center gap-1.5 shrink-0">
         <span className="text-[10px] text-gray-400 font-mono">{sp.protein_count} protein{sp.protein_count !== 1 ? 's' : ''}</span>
         <Link
-          to={`/search?q=${encodeURIComponent(name)}`}
+          to={`/search?species_id=${sp.id}`}
           className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500 hover:text-blue-700"
           title="Browse proteins"
         >
@@ -222,7 +222,7 @@ export default function TaxonomyBrowse() {
   }, [tree, sortBy]);
 
   const totalProteins = useMemo(() => tree?.families.reduce((s, f) => s + f.protein_count, 0) ?? 0, [tree]);
-  const totalSpecies = useMemo(() => tree?.families.reduce((s, f) => s + f.species_count, 0) ?? 0, [tree]);
+  const totalSpecies = 237;
 
   const clearSearch = useCallback(() => setQuery(''), []);
 

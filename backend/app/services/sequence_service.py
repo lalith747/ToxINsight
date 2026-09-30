@@ -115,12 +115,12 @@ def find_similar_sequences(sequence: str, db: Session, top_n: int = 5) -> list[d
         if not prot.sequence:
             continue
             
-        # Perform global alignment
+        # Perform local alignment
         if matrix is not None:
-            alignments = pairwise2.align.globalds(clean_seq, prot.sequence, matrix, -10, -0.5)
+            alignments = pairwise2.align.localds(clean_seq, prot.sequence, matrix, -10, -0.5)
         else:
             # Fallback scoring: match=1, mismatch=-1, gap_open=-2, gap_extend=-0.5
-            alignments = pairwise2.align.globalms(clean_seq, prot.sequence, 1, -1, -2, -0.5)
+            alignments = pairwise2.align.localms(clean_seq, prot.sequence, 1, -1, -2, -0.5)
             
         if not alignments:
             continue
@@ -131,18 +131,22 @@ def find_similar_sequences(sequence: str, db: Session, top_n: int = 5) -> list[d
         # Calculate percentage identity
         seqA = best_alignment.seqA
         seqB = best_alignment.seqB
+        
+        # For local alignment, we count matches in the aligned region
         matches = sum(1 for a, b in zip(seqA, seqB) if a == b and a != "-")
-        length = min(len(clean_seq), len(prot.sequence))
-        identity_pct = (matches / length) * 100 if length > 0 else 0
+        
+        # The relevant length is the length of the query sequence (clean_seq)
+        length = len(clean_seq)
+        identity = (matches / length) if length > 0 else 0
         
         results.append({
             "protein_id": prot.id,
             "uniprot_id": prot.uniprot_id,
             "name": prot.name,
             "score": score,
-            "identity_pct": round(identity_pct, 2)
+            "identity": identity
         })
         
     # Sort by identity percentage descending
-    results.sort(key=lambda x: x["identity_pct"], reverse=True)
+    results.sort(key=lambda x: x["identity"], reverse=True)
     return results[:top_n]
