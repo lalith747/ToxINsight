@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, ChevronDown, Search, X, ExternalLink } from 'lucide-react';
 import { useTaxonomyTree, type FamilyNode, type GenusNode, type SpeciesNode } from '../api/queries/useTaxonomy';
+import Legend, { type LegendItem } from '../components/ui/Legend';
 
 // ─── Family colour palette (deterministic by index) ──────────────────────────
 const FAMILY_COLORS = [
@@ -207,6 +208,12 @@ function FamilyCard({
 }
 
 // ─── Main page ────────────────────────────────────────────────────────────────
+const TAXONOMY_LEGEND_ITEMS: LegendItem[] = [
+  { type: 'term', label: 'Taxonomic Family', description: 'Evolutionary lineage classification (e.g., Elapidae, Viperidae). Not to be confused with Protein Family.' },
+  { type: 'term', label: 'Genus', description: 'A taxonomic rank above species and below family (e.g., Naja, Crotalus).' },
+  { type: 'term', label: 'Species', description: 'The basic unit of biological classification.' },
+];
+
 export default function TaxonomyBrowse() {
   const { data: tree, isPending, isError, error } = useTaxonomyTree();
   const [query, setQuery] = useState('');
@@ -353,6 +360,11 @@ export default function TaxonomyBrowse() {
         Protein counts include all reviewed and unreviewed UniProt entries in ToxINsight.
         This is a <strong>taxonomic classification</strong>, not a phylogenetic tree.
       </p>
+
+      {/* ── Legend ── */}
+      <div className="mt-4">
+        <Legend items={TAXONOMY_LEGEND_ITEMS} />
+      </div>
     </div>
   );
 }
