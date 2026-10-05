@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, ArrowRight, FlaskConical, Dna, Activity, Database, Globe, Box, Library } from 'lucide-react';
+import { Search, ArrowRight, FlaskConical, Dna, Activity, Database, Globe, Box, Library, Bookmark } from 'lucide-react';
 import { useStats } from '../api/queries/useStats';
 import SearchAutocomplete from '../components/search/SearchAutocomplete';
 import toxinsightLogo from '../assets/toxinsight_logo.png';
@@ -191,6 +191,12 @@ export default function Home() {
         <SectionHeading>Platform Capabilities</SectionHeading>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <CapabilityCard
+            icon={<Bookmark className="w-4 h-4" />}
+            title="My Workspace"
+            description="Curate your own private collection of proteins of interest. Build datasets across multiple sessions and export them all at once via CSV or FASTA."
+            href="/workspace"
+          />
+          <CapabilityCard
             icon={<Activity className="w-4 h-4" />}
             title="Structure and Structural Features"
             description="Comprehensive overview of all toxin entries, highlighting structural data, binding pockets, motifs, interactions, and ligands. A quick reference for assessing structural information across the database."
@@ -223,7 +229,7 @@ export default function Home() {
           <CapabilityCard
             icon={<Box className="w-4 h-4" />}
             title="Structure Comparison"
-            description="Select two proteins and view their 3D structures side-by-side, run pairwise sequence alignment, and compare physicochemical property radar charts."
+            description="Select two proteins and view their 3D structures side-by-side, superimpose them using US-align to calculate RMSD and TM-score, and compare physicochemical property radar charts."
             href="/compare"
           />
           <CapabilityCard

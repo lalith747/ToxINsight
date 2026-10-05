@@ -11,6 +11,7 @@ import {
   ArrowRight,
   BookOpen,
   Globe,
+  Bookmark,
 } from 'lucide-react';
 
 // ─── Section component ────────────────────────────────────────────────────────
@@ -135,10 +136,11 @@ export default function Guide() {
         icon={<User className="w-4 h-4" />}
         title="Protein Detail Page"
         href="/search"
-        whatItDoes="A complete profile for a single toxin entry — amino acid sequence, physicochemical properties, GO terms, literature references, 3D AlphaFold and Experimental structure viewers, binding pockets, structural motifs, interactions, and known ligands."
+        whatItDoes="A complete profile for a single toxin entry — amino acid sequence, physicochemical properties, GO terms, literature references, 3D AlphaFold and Experimental structure viewers, binding pockets, structural motifs, interactions, and known ligands. You can also generate a downloadable PDF report."
         howToUse={[
           'Reach this page by clicking any protein name in Search, Taxonomy, or BLAST results.',
           'Scroll through the tabbed sections: Overview, Sequence, Structure, GO Terms, References.',
+          'Click the "Download PDF Report" button in the quick links panel to generate a printable summary.',
           'Use the "Structure and Structural Features" button at the bottom to jump to the full analysis panel.',
         ]}
       />
@@ -162,12 +164,13 @@ export default function Guide() {
         icon={<GitCompare className="w-4 h-4" />}
         title="Pairwise Toxin Comparison"
         href="/compare"
-        whatItDoes="Side-by-side comparison of exactly two proteins — a radar chart of physicochemical properties, a pairwise sequence alignment, and independent 3D structure viewers for both entries."
+        whatItDoes="Side-by-side comparison of exactly two proteins — a radar chart of physicochemical properties, a pairwise sequence alignment, and a 3D structural superimposition tool to calculate RMSD and TM-score."
         howToUse={[
           'Go to the Search page and run any query.',
           'Tick the checkbox next to exactly two proteins in the results table.',
           'Click "Pairwise Toxin Comparison (2)" in the floating panel at the bottom-right.',
           'The Pairwise Toxin Comparison page loads automatically with both proteins pre-loaded.',
+          'Toggle "Superimposed Overlay" to align both structures in 3D using US-align and download the merged PDB.',
         ]}
       />
 
@@ -222,6 +225,19 @@ export default function Guide() {
           'Click the Atlas link in the navigation bar.',
           'Hover over any country to see its species count and top venomous families.',
           'Use the toggle modes in the sidebar to view richness by species, family dominance, or specific countries.',
+        ]}
+      />
+
+      <GuideSection
+        number={10}
+        icon={<Bookmark className="w-4 h-4" />}
+        title="My Workspace & Collections"
+        href="/workspace"
+        whatItDoes="Save and curate your own list of proteins of interest directly in your browser. Organize selected targets to analyze later, export to CSV/FASTA, or run multiple sequence alignments."
+        howToUse={[
+          'Click the bookmark icon on any protein card or table row to save it to your workspace.',
+          'Access "My Workspace" from the navigation bar.',
+          'View all saved proteins, export their data in bulk, or clear the list when finished.',
         ]}
       />
 
