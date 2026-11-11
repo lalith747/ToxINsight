@@ -14,8 +14,8 @@ export default function SearchFiltersForm() {
   const [taxonomicFamily, setTaxonomicFamily] = useState(searchParams.get('taxonomic_family') || '');
   const [hasStructure, setHasStructure] = useState(searchParams.get('has_experimental_structure') === 'true');
   const [reviewedOnly, setReviewedOnly] = useState(searchParams.get('reviewed_only') === 'true');
-  const [minMw, setMinMw] = useState(searchParams.get('min_mw') || '');
-  const [maxMw, setMaxMw] = useState(searchParams.get('max_mw') || '');
+  const [minLength, setMinLength] = useState(searchParams.get('min_length') || '');
+  const [maxLength, setMaxLength] = useState(searchParams.get('max_length') || '');
 
   // Fetch dropdown data
   const { data: speciesList } = useSpeciesList();
@@ -30,8 +30,8 @@ export default function SearchFiltersForm() {
     setTaxonomicFamily(searchParams.get('taxonomic_family') || '');
     setHasStructure(searchParams.get('has_experimental_structure') === 'true');
     setReviewedOnly(searchParams.get('reviewed_only') === 'true');
-    setMinMw(searchParams.get('min_mw') || '');
-    setMaxMw(searchParams.get('max_mw') || '');
+    setMinLength(searchParams.get('min_length') || '');
+    setMaxLength(searchParams.get('max_length') || '');
   }, [searchParams]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -43,8 +43,8 @@ export default function SearchFiltersForm() {
     if (taxonomicFamily) newParams.set('taxonomic_family', taxonomicFamily);
     if (hasStructure) newParams.set('has_experimental_structure', 'true');
     if (reviewedOnly) newParams.set('reviewed_only', 'true');
-    if (minMw) newParams.set('min_mw', minMw);
-    if (maxMw) newParams.set('max_mw', maxMw);
+    if (minLength) newParams.set('min_length', minLength);
+    if (maxLength) newParams.set('max_length', maxLength);
     
     // Always reset to page 1 on a new search
     newParams.set('page', '1');
@@ -93,10 +93,10 @@ export default function SearchFiltersForm() {
           ))}
         </select>
 
-        <label className={labelClass}>Mass Range (Da)</label>
+        <label className={labelClass}>Sequence Length (AA)</label>
         <div className="flex gap-2">
-          <input type="number" placeholder="Min" value={minMw} onChange={e => setMinMw(e.target.value)} className={inputClass} />
-          <input type="number" placeholder="Max" value={maxMw} onChange={e => setMaxMw(e.target.value)} className={inputClass} />
+          <input type="number" placeholder="Min" value={minLength} onChange={e => setMinLength(e.target.value)} className={inputClass} />
+          <input type="number" placeholder="Max" value={maxLength} onChange={e => setMaxLength(e.target.value)} className={inputClass} />
         </div>
 
         <label className="flex items-center gap-2 mt-4 cursor-pointer text-sm font-medium text-gray-700">

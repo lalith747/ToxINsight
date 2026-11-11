@@ -116,7 +116,7 @@ function PocketsTab({ proteinId }: { proteinId: number }) {
     return (
       <div>
         <p className="text-xs text-gray-500 mb-3">
-          Showing {pockets.length} predicted pocket{pockets.length !== 1 ? 's' : ''}. Drug Score ≥ 0.5 indicates potential druggability.
+          Showing {pockets.length} predicted pocket{pockets.length !== 1 ? 's' : ''}. Drug Score &ge; 0.5 indicates potential druggability.
         </p>
         <div className="overflow-x-auto">
           <table className="data-table">
@@ -596,7 +596,7 @@ export default function AnalysisPanel({ proteinId, uniprotId, taxonId }: Analysi
 
   return (
     <div className="card">
-      <div className="card-header">Structure and Structural Features</div>
+      <div className="card-header">Structural Features</div>
 
       {/* Tab Bar */}
       <div className="flex border-b border-gray-200 bg-white overflow-x-auto">

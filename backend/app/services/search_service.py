@@ -94,12 +94,11 @@ def search_proteins(
     if filters.reviewed_only:
         query = query.filter(Protein.reviewed == True)
         
-    if filters.min_mw is not None or filters.max_mw is not None:
-        query = query.join(ProteinProperty, Protein.id == ProteinProperty.protein_id)
-        if filters.min_mw is not None:
-            query = query.filter(ProteinProperty.molecular_weight >= filters.min_mw)
-        if filters.max_mw is not None:
-            query = query.filter(ProteinProperty.molecular_weight <= filters.max_mw)
+    if filters.min_length is not None or filters.max_length is not None:
+        if filters.min_length is not None:
+            query = query.filter(Protein.length >= filters.min_length)
+        if filters.max_length is not None:
+            query = query.filter(Protein.length <= filters.max_length)
 
     total = query.count()
     pages = math.ceil(total / limit) if limit > 0 else 1

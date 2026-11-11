@@ -5,10 +5,11 @@ import { StructureViewer } from '../components/ui/StructureViewer';
 import AlphaFoldPanel from '../components/protein/AlphaFoldPanel';
 import ESMFoldPredictor from '../components/protein/ESMFoldPredictor';
 import StructureMetadata from '../components/protein/StructureMetadata';
-import Legend, { type LegendItem } from '../components/ui/Legend';
+
 import { useWorkspace } from '../context/WorkspaceContext';
 import { Bookmark, BookmarkCheck, FileText } from 'lucide-react';
 import { generateProteinReport } from '../utils/generateReport';
+import Legend, { type LegendItem } from '../components/ui/Legend';
 
 const PROTEIN_DETAIL_LEGEND_ITEMS: LegendItem[] = [
   // Symbols
@@ -24,7 +25,7 @@ const PROTEIN_DETAIL_LEGEND_ITEMS: LegendItem[] = [
   { type: 'term', label: 'Instability Index', description: 'A predicted measure of protein stability in solution. Values above 40 suggest the protein may be unstable in a test tube.' },
   { type: 'term', label: 'Aliphatic Index', description: 'Relative volume occupied by aliphatic side chains (Ala, Val, Ile, Leu). Higher values are associated with increased thermostability.' },
   // GO / reference terms
-  { type: 'term', label: 'GO Term', description: 'Gene Ontology term — a standardised annotation describing a protein\u2019s Molecular Function, Biological Process, or Cellular Component.' },
+  { type: 'term', label: 'GO Term', description: 'Gene Ontology term — a standardised annotation describing a protein’s Molecular Function, Biological Process, or Cellular Component.' },
   { type: 'term', label: 'DOI / PMID', description: 'Standard identifiers linking to the original published research. DOI is a persistent web link; PMID is a PubMed identifier.' },
 ];
 
@@ -448,13 +449,13 @@ export default function ProteinDetail() {
       <div className="card bg-slate-50 border-slate-200">
         <div className="card-body flex flex-col md:flex-row items-center justify-between gap-4 py-8 px-6">
           <div>
-            <h2 className="text-lg font-bold text-slate-800 mb-1">Structure and Structural Features</h2>
+            <h2 className="text-lg font-bold text-slate-800 mb-1">Structural Features</h2>
             <p className="text-sm text-slate-600">
-              Run intensive 3D pocket predictions, structural similarity searches, and query interaction networks.
+              Learn more about the structure with calculated binding pocket/s details, predictions for structural similarity and interactions along with known ligands reported if any.
             </p>
           </div>
           <Link to={`/proteins/${protein.uniprot_id}/analysis`} className="btn-primary whitespace-nowrap px-6 py-3 shadow-md hover:shadow-lg transition-shadow">
-            Open Structure &amp; Features &rarr;
+            Open Structural Features &rarr;
           </Link>
         </div>
       </div>

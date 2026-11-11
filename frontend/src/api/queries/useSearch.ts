@@ -9,8 +9,9 @@ export interface SearchFilters {
   taxonomic_family?: string;
   has_experimental_structure?: boolean;
   reviewed_only?: boolean;
-  min_mw?: number;
-  max_mw?: number;
+  min_length?: number;
+  max_length?: number;
+  uniprot_ids?: string[];
 }
 
 export interface SpeciesResponse {

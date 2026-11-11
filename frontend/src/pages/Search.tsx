@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Dna, Bookmark, BookmarkCheck } from 'lucide-react';
+import { Dna, Bookmark, BookmarkCheck, Download } from 'lucide-react';
 import { useSearch, type SearchFilters } from '../api/queries/useSearch';
 import { InfoTile } from '../components/ui/InfoTile';
 import SearchFiltersForm from '../components/search/SearchFiltersForm';
-import BulkExportWidget from '../components/search/BulkExportWidget';
 import Legend, { type LegendItem } from '../components/ui/Legend';
 import { useWorkspace } from '../context/WorkspaceContext';
 
@@ -25,13 +24,18 @@ export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const [selectedProteins, setSelectedProteins] = useState<number[]>([]);
+  // Track uniprot_ids alongside IDs so exports work across pages
+  const [selectedMeta, setSelectedMeta] = useState<{ id: number; uniprot_id: string }[]>([]);
   const [pageSize, setPageSize] = useState<number>(25);
   const { saveProtein, removeProtein, isSaved } = useWorkspace();
 
-  const handleSelect = (id: number) => {
+  const handleSelect = (id: number, uniprot_id: string) => {
     setSelectedProteins(prev => {
-      if (prev.includes(id)) return prev.filter(pId => pId !== id);
-      // No cap — allow any number of selections
+      if (prev.includes(id)) {
+        setSelectedMeta(m => m.filter(x => x.id !== id));
+        return prev.filter(pId => pId !== id);
+      }
+      setSelectedMeta(m => [...m, { id, uniprot_id }]);
       return [...prev, id];
     });
   };
@@ -49,8 +53,8 @@ export default function Search() {
   if (searchParams.get('taxonomic_family')) filters.taxonomic_family = searchParams.get('taxonomic_family')!;
   if (searchParams.get('has_experimental_structure') === 'true') filters.has_experimental_structure = true;
   if (searchParams.get('reviewed_only') === 'true') filters.reviewed_only = true;
-  if (searchParams.get('min_mw')) filters.min_mw = parseFloat(searchParams.get('min_mw')!);
-  if (searchParams.get('max_mw')) filters.max_mw = parseFloat(searchParams.get('max_mw')!);
+  if (searchParams.get('min_length')) filters.min_length = parseInt(searchParams.get('min_length')!, 10);
+  if (searchParams.get('max_length')) filters.max_length = parseInt(searchParams.get('max_length')!, 10);
 
   // Fetch search results
   const { data: results, isPending, isError, error, isFetching } = useSearch(filters, skip, pageSize);
@@ -62,6 +66,38 @@ export default function Search() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleExport = async (format: 'fasta' | 'csv') => {
+    const uniprot_ids = selectedMeta.map(m => m.uniprot_id);
+    if (uniprot_ids.length === 0) return;
+
+    try {
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+      const response = await fetch(`${baseUrl}/downloads/${format}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uniprot_ids }),
+      });
+      if (!response.ok) {
+        const errText = await response.text();
+        console.error('Export error:', errText);
+        alert(`Export failed (${response.status}). Please try again.`);
+        return;
+      }
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toxinsight_${uniprot_ids.length}_proteins.${format === 'fasta' ? 'fasta' : 'csv'}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error(`Failed to export ${format}:`, err);
+      alert(`Export failed. Check your connection and try again.`);
+    }
+  };
+
   return (
     <div className="flex flex-col md:flex-row gap-4 h-full min-h-[calc(100vh-8rem)]">
       
@@ -71,7 +107,6 @@ export default function Search() {
           <SearchFiltersForm />
         </InfoTile>
         
-        <BulkExportWidget filters={filters} />
         <Legend items={SEARCH_LEGEND_ITEMS} />
       </div>
 
@@ -87,7 +122,7 @@ export default function Search() {
               {COUNT_OPTIONS.map(n => (
                 <button
                   key={n}
-                  onClick={() => { setPageSize(n); setSelectedProteins([]); }}
+                  onClick={() => { setPageSize(n); setSelectedProteins([]); setSelectedMeta([]); }}
                   className={`px-2.5 py-1 text-xs font-bold border transition-colors ${
                     pageSize === n
                       ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]'
@@ -98,7 +133,7 @@ export default function Search() {
                 </button>
               ))}
               <button
-                onClick={() => { setPageSize(COUNT_ALL); setSelectedProteins([]); }}
+                onClick={() => { setPageSize(COUNT_ALL); setSelectedProteins([]); setSelectedMeta([]); }}
                 className={`px-2.5 py-1 text-xs font-bold border transition-colors ${
                   pageSize === COUNT_ALL
                     ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]'
@@ -118,6 +153,13 @@ export default function Search() {
                 setSelectedProteins(prev => {
                   const merged = [...prev];
                   pageIds.forEach(id => { if (!merged.includes(id)) merged.push(id); });
+                  return merged;
+                });
+                setSelectedMeta(prev => {
+                  const merged = [...prev];
+                  results.items.forEach(p => {
+                    if (!merged.find(x => x.id === p.id)) merged.push({ id: p.id, uniprot_id: p.uniprot_id });
+                  });
                   return merged;
                 });
               }}
@@ -165,7 +207,7 @@ export default function Search() {
                         type="checkbox" 
                         className="cursor-pointer"
                         checked={selectedProteins.includes(protein.id)}
-                        onChange={() => handleSelect(protein.id)}
+                        onChange={() => handleSelect(protein.id, protein.uniprot_id)}
                       />
                     </td>
                     <td className="p-2 border-r border-gray-300 font-mono text-xs flex flex-col gap-1 items-start">
@@ -269,7 +311,7 @@ export default function Search() {
             Align Selected ({selectedProteins.length})
           </button>
           <button
-            onClick={() => setSelectedProteins([])}
+            onClick={() => { setSelectedProteins([]); setSelectedMeta([]); }}
             className="text-xs text-gray-400 hover:text-gray-600 underline"
           >
             Clear selection
@@ -291,6 +333,20 @@ export default function Search() {
               className="flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-[var(--color-primary)] w-full py-1 transition-colors"
             >
               <Bookmark className="w-3.5 h-3.5" /> Save all to Workspace
+            </button>
+          </div>
+          <div className="border-t border-gray-200 w-full pt-2 flex flex-col gap-1.5">
+            <button
+              onClick={() => handleExport('fasta')}
+              className="w-full flex items-center justify-center gap-1.5 bg-[#1e2d3d] text-white py-1.5 px-3 text-xs font-bold hover:bg-[#2c3e50] transition-colors"
+            >
+              <Download className="w-3 h-3" /> Export FASTA ({selectedProteins.length})
+            </button>
+            <button
+              onClick={() => handleExport('csv')}
+              className="w-full flex items-center justify-center gap-1.5 bg-amber-500 text-white py-1.5 px-3 text-xs font-bold hover:bg-amber-600 transition-colors"
+            >
+              <Download className="w-3 h-3" /> Export CSV ({selectedProteins.length})
             </button>
           </div>
         </div>

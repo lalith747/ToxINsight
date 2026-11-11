@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -13,8 +13,9 @@ class SearchFilters(BaseModel):
     taxonomic_family: Optional[str] = None
     has_experimental_structure: Optional[bool] = None
     reviewed_only: Optional[bool] = None
-    min_mw: Optional[float] = None
-    max_mw: Optional[float] = None
+    min_length: Optional[int] = None
+    max_length: Optional[int] = None
+    uniprot_ids: Optional[List[str]] = None
 
 
 class SearchResult(PaginatedResponse[ProteinSummary]):

@@ -1,6 +1,19 @@
 import { useParams, Link } from 'react-router-dom';
 import { useProtein } from '../api/queries/useProtein';
 import AnalysisPanel from '../components/protein/AnalysisPanel';
+import Legend, { type LegendItem } from '../components/ui/Legend';
+
+const ANALYSIS_PAGE_LEGEND_ITEMS: LegendItem[] = [
+  { type: 'symbol', label: '✓ completed', description: 'Analysis job ran successfully and results are available.' },
+  { type: 'symbol', label: '✕ failed', description: 'Analysis job ran but returned no results, or an error occurred.' },
+  { type: 'symbol', label: '— not started', description: 'Analysis has not been triggered for this protein yet.' },
+  { type: 'term', label: 'Binding Pocket', description: 'A cavity on the protein\'s 3D surface that could potentially bind a small molecule or drug.' },
+  { type: 'term', label: 'Drug-Score', description: 'A composite score (DoGSiteScorer) estimating how likely a binding pocket is to accommodate a drug-like molecule effectively. Higher is more druggable.' },
+  { type: 'term', label: 'Structural Motif', description: 'A recurring 3D shape or pattern within a protein\'s structure, often associated with a specific biological function.' },
+  { type: 'term', label: 'E-value', description: 'A statistical measure of how likely a structural or sequence match occurred by random chance. Lower values mean a more significant, trustworthy match (e.g. 1e-5 is stronger than 0.1).' },
+  { type: 'term', label: 'Probability (Foldseek)', description: 'A calibrated confidence score (0–1) that a structural hit is a genuine match rather than noise. Often saturates at 1.000 for strong hits — not the most useful column for comparing top results. Use Seq. Identity and E-value to differentiate among high-confidence hits.' },
+  { type: 'term', label: 'Seq. Identity', description: 'The percentage of aligned residues that are exactly identical between the query protein and the matched structure. More useful than Probability for ranking top-tier Foldseek hits.' },
+];
 
 export default function ProteinAnalysisPage() {
   const { id: uniprot_id } = useParams<{ id: string }>();
@@ -38,7 +51,7 @@ export default function ProteinAnalysisPage() {
             &larr; Back to Protein Overview
           </Link>
           <h1 className="text-xl font-bold text-gray-900">
-            Structure and Structural Features: {protein.uniprot_id}
+            Structural Features: {protein.uniprot_id}
           </h1>
           <p className="text-xs text-gray-500 mt-1">{protein.name}</p>
         </div>
@@ -50,6 +63,10 @@ export default function ProteinAnalysisPage() {
           uniprotId={protein.uniprot_id} 
           taxonId={protein.species?.taxonomy_id}
         />
+      </div>
+
+      <div className="px-6 pb-8">
+        <Legend items={ANALYSIS_PAGE_LEGEND_ITEMS} />
       </div>
     </div>
   );

@@ -1,97 +1,169 @@
 <div align="center">
-  <img src="frontend/src/assets/toxinsight_logo.png" width="300" alt="ToxINsight Logo" />
+  <img src="frontend/src/assets/toxinsight_logo.png" width="280" alt="ToxINsight Logo" />
 
   <h1>ToxINsight</h1>
-  
+
+  <p><b>A Comprehensive Database and Analytical Platform for Snake Venom Proteins</b></p>
+
   <p>
-    <b>A Comprehensive Database & Analytical Platform for Snake Venom Proteins</b>
+    <a href="https://toxinsight.in/"><img src="https://img.shields.io/badge/Platform-toxinsight.in-success?style=for-the-badge&logo=google-chrome" alt="Live Platform" /></a>
+    &nbsp;
+    <a href="https://www.biorxiv.org/content/10.64898/2026.10.27.762231v1"><img src="https://img.shields.io/badge/Preprint-bioRxiv-B31B1B?style=for-the-badge&logo=arxiv" alt="bioRxiv Preprint" /></a>
   </p>
 
   <p>
-    <a href="https://toxinsight.in/"><img src="https://img.shields.io/badge/Website-Live_at_toxinsight.in-success?style=for-the-badge&logo=google-chrome" alt="Live Website" /></a>
-  </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker" alt="Docker" />
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript" />
+    <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi" />
+    <img src="https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql" />
   </p>
 </div>
 
-<br />
+---
 
-ToxINsight is a research-grade bioinformatics web platform dedicated to the molecular exploration of venom biology. Designed for toxicologists, structural biologists, and pharmacologists, it consolidates protein sequence data, 3D structural models, physicochemical properties, interaction networks, and literature references into a single, highly interactive repository.
+## Overview
+
+ToxINsight is a research-grade bioinformatics web platform for the molecular exploration of snake venom biology. It consolidates protein sequence data, 3D structural models, physicochemical properties, interaction networks, binding pocket predictions, and structural similarity analysis into a single, openly accessible repository.
+
+The platform is designed for toxicologists, structural biologists, computational chemists, and pharmacologists working in the field of venom research and drug discovery.
+
+> **Live platform:** [https://toxinsight.in](https://toxinsight.in)  
+> **Preprint:** [bioRxiv 2026.10.27.762231](https://www.biorxiv.org/content/10.64898/2026.10.27.762231v1)
 
 ---
 
-## 🔬 Core Capabilities
+## Database
 
-ToxINsight bridges the gap between raw sequencing data and structural biology by integrating advanced bioinformatics tools directly into the browser.
+| Metric | Value |
+|---|---|
+| Total protein entries | 2,078 |
+| Venomous species covered | 237 |
+| Protein families | 92 |
+| Structural coverage | > 98% |
+| Manually reviewed (Swiss-Prot) | ✓ |
+| Computationally annotated (TrEMBL) | ✓ |
 
-*   **Expansive Database:** Contains over **2,000 toxin entries** spanning **237 venomous species** (Viperidae, Elapidae, Colubridae).
-*   **Structural Coverage:** Achieves **>98% structural coverage** by unifying experimentally determined structures (RCSB PDB) with high-confidence AI predictions (AlphaFold DB).
-*   **Interactive 3D Visualization:** In-browser rendering of 3D structures and complexed ligands using the PDBe Molstar engine.
-*   **Sequence Homology:** Perform local BLAST-based sequence similarity queries to identify homologous toxins.
-*   **Multiple Sequence Alignment:** Perform structural and conservation analysis powered by the EBI Clustal Omega API.
-*   **Physicochemical Profiling:** Automated calculation of molecular weight, isoelectric point, GRAVY index, and instability metrics via Biopython.
-*   **Binding Pocket Prediction:** Computational detection of druggable binding cavities (volume, surface area, druggability score) using DoGSite3.
-*   **Interaction Networks:** Comprehensive integration of protein-protein interactions (STRING DB, IntAct) and small-molecule binding affinities (BindingDB, ChEMBL).
-
-## 🛠️ Technology Architecture
-
-ToxINsight utilizes a robust, scalable three-tier architecture containerized for deployment.
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>Frontend</h3>
-      <ul>
-        <li><b>React 19 & TypeScript</b></li>
-        <li><b>Vite</b> build engine</li>
-        <li><b>TailwindCSS v4</b> styling</li>
-        <li><b>TanStack Query</b> state</li>
-        <li><b>PDBe Molstar</b> 3D viewer</li>
-      </ul>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Backend</h3>
-      <ul>
-        <li><b>Python 3.11+</b></li>
-        <li><b>FastAPI</b> framework</li>
-        <li><b>Pydantic v2</b> validation</li>
-        <li><b>Biopython</b> pipelines</li>
-        <li><b>Uvicorn</b> ASGI server</li>
-      </ul>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Database</h3>
-      <ul>
-        <li><b>PostgreSQL 16</b></li>
-        <li><b>SQLAlchemy 2.0</b> ORM</li>
-        <li><b>Alembic</b> migrations</li>
-        <li><b>Docker</b> containerization</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-## 🌐 Data Integrations
-
-The platform systematically aggregates and cross-references data from authoritative scientific resources:
-
-*   **UniProt:** Primary sequence data, taxonomy, functional annotations, and Gene Ontology (GO) terms.
-*   **RCSB PDB:** Experimental 3D structures, resolution metrics, and ligand coordinates.
-*   **AlphaFold DB:** Predicted structural models accompanied by per-residue pLDDT confidence scores.
-*   **ProteinsPlus (DoGSite3):** Binding pocket predictions.
-*   **Foldseek:** Fast, structural motif similarity searches.
-*   **STRING DB & IntAct:** Protein-protein interaction networks and confidence scoring.
-*   **BindingDB & ChEMBL:** Ligand binding affinities (Kd/Ki) and bioactivity measurements.
-
-
+Structural coverage is achieved by integrating experimentally determined structures from the RCSB Protein Data Bank with high-confidence AI-predicted models from AlphaFold DB and on-demand ESMFold predictions.
 
 ---
+
+## Features
+
+### Protein Database & Search
+- Full-text and faceted search across all 2,078 venom protein entries
+- Filter by species, protein family, taxonomic family, sequence length, review status, and structural availability
+- Protein detail pages with sequence, physicochemical properties, structural annotations, function, mechanism, and literature
+
+### 3D Structure Visualization
+- Interactive in-browser 3D rendering powered by **PDBe Molstar**
+- Supports experimental (PDB), AlphaFold, and ESMFold structures
+- Pairwise 3D structure superimposition via **US-align**
+- Structure download (mmCIF / PDB format)
+
+### Structural Features Analysis
+- **Binding Pocket Detection** — computational identification of druggable cavities with volume, surface area, and druggability score
+- **Structural Similarity Search** — genome-scale structural homology search powered by **Foldseek** (PDB + AlphaFold Database)
+- **Interaction Networks** — protein–protein interaction data
+- **Ligand Information** — co-crystallized and predicted ligand binding data
+
+### Sequence Analysis
+- **Multiple Sequence Alignment** — powered by **EBI Clustal Omega**
+- **BLAST-based Sequence Search** — local sequence homology queries
+- Pairwise toxin comparison with property radar charts
+
+### Distribution & Taxonomy
+- **Distribution Atlas** — species and protein family distribution maps
+- **Taxonomy Browser** — interactive tree navigation across Viperidae, Elapidae, Colubridae, and others
+- Taxonomic family filtering with direct links to protein search
+
+### Data Export
+- Selective export of chosen proteins as **FASTA** or **CSV**
+- Export is selection-based — users choose specific entries rather than bulk downloading
+
+### Workspace
+- Personal workspace to save and organize proteins of interest
+- Persistent across sessions
+- PDF report generation for saved collections
+
+---
+
+## Architecture
+
+```
+ToxINsight/
+├── backend/                  # FastAPI REST API
+│   ├── app/
+│   │   ├── api/              # Route handlers
+│   │   ├── models/           # SQLAlchemy ORM models
+│   │   ├── schemas/          # Pydantic request/response schemas
+│   │   ├── services/         # Business logic and analysis services
+│   │   └── core/             # Database session, config, middleware
+│   ├── alembic/              # Database migrations
+│   ├── scripts/              # Data ingestion and utility scripts
+│   └── requirements.txt
+│
+└── frontend/                 # React + TypeScript SPA
+    ├── src/
+    │   ├── api/              # API client and React Query hooks
+    │   ├── components/       # Reusable UI components
+    │   ├── pages/            # Route-level page components
+    │   ├── context/          # React context (Workspace, etc.)
+    │   └── assets/           # Static assets
+    └── package.json
+```
+
+### Backend Stack
+| Component | Technology |
+|---|---|
+| API Framework | FastAPI 0.115 |
+| ORM | SQLAlchemy 2.0 |
+| Database | PostgreSQL 16 |
+| Migrations | Alembic |
+| Structural Analysis | BioPython, US-align |
+| Similarity Search | Foldseek |
+| Sequence Alignment | EBI Clustal Omega API |
+
+### Frontend Stack
+| Component | Technology |
+|---|---|
+| Framework | React 19 + TypeScript 5 |
+| Build Tool | Vite |
+| State & Fetching | TanStack Query (React Query) |
+| 3D Viewer | PDBe Molstar |
+| Routing | React Router v7 |
+| Styling | Tailwind CSS + Custom CSS |
+
+### API
+The REST API is publicly available at `https://api.toxinsight.in` and is fully documented via interactive OpenAPI/Swagger UI at `https://api.toxinsight.in/docs`.
+
+Key endpoint groups:
+- `GET /api/v1/proteins/{uniprot_id}` — Retrieve full protein record
+- `POST /api/v1/search/` — Search and filter proteins
+- `GET /api/v1/structures/{id}/download` — Download structure file
+- `POST /api/v1/downloads/fasta` — Export selected proteins as FASTA
+- `POST /api/v1/downloads/csv` — Export selected proteins as CSV
+- `GET /api/v1/analysis/pockets/{protein_id}` — Binding pocket data
+- `GET /api/v1/analysis/motifs/{protein_id}` — Structural similarity results
+
+---
+
+## Citation
+
+If you use ToxINsight in your research, please cite:
+
+> ToxINsight: A Comprehensive Database and Analytical Platform for Snake Venom Proteins.  
+> *bioRxiv* 2026. [https://www.biorxiv.org/content/10.64898/2026.10.27.762231v1](https://www.biorxiv.org/content/10.64898/2026.10.27.762231v1)
+
+---
+
+## Contact
+
+For questions, collaborations, or data-related enquiries:
+
+📧 **toxnsight@gmail.com**
+
+---
+
 <div align="center">
-  <p>For inquiries, feature requests, or data submissions, please contact: <b>toxnsight@gmail.com</b></p>
+  <sub>© 2026 ToxINsight. All rights reserved.</sub>
 </div>

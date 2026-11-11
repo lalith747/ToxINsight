@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, ArrowRight, FlaskConical, Dna, Activity, Database, Globe, Box, Library, Bookmark } from 'lucide-react';
+import { Search, ArrowRight, Dna, Activity, Database, Globe, Box, Library, Bookmark } from 'lucide-react';
 import { useStats } from '../api/queries/useStats';
 import SearchAutocomplete from '../components/search/SearchAutocomplete';
 import toxinsightLogo from '../assets/toxinsight_logo.png';
@@ -140,8 +140,6 @@ export default function Home() {
           <span>Quick access:</span>
           <Link to="/taxonomy" className="hover:text-[var(--color-primary)] hover:underline font-medium">Browse Taxonomy</Link>
           <span>·</span>
-          <Link to="/query/sequence" className="hover:text-[var(--color-primary)] hover:underline font-medium">BLAST Search</Link>
-          <span>·</span>
           <Link to="/msa" className="hover:text-[var(--color-primary)] hover:underline font-medium">MSA</Link>
           <span>·</span>
           <Link to="/analysis" className="hover:text-[var(--color-primary)] hover:underline font-medium">Structure & Structural Features</Link>
@@ -207,12 +205,6 @@ export default function Home() {
             title="Multiple Sequence Alignment"
             description="Select any set of toxin sequences and align them via EBI Clustal Omega. View conservation patterns, identify conserved residues, and compare divergent lineages."
             href="/msa"
-          />
-          <CapabilityCard
-            icon={<FlaskConical className="w-4 h-4" />}
-            title="BLAST Sequence Search"
-            description="Submit a query amino acid sequence and retrieve homologous toxin entries ranked by similarity score. Powered by local BLAST alignment."
-            href="/query/sequence"
           />
           <CapabilityCard
             icon={<Database className="w-4 h-4" />}

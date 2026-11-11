@@ -39,7 +39,7 @@ export default function AnalysisHubPage() {
   return (
     <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto py-6">
       <div className="flex flex-col gap-2 px-4">
-        <h1 className="text-2xl font-bold text-gray-900">Structure and Structural Features</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Structural Features</h1>
         <p className="text-sm text-gray-600 max-w-3xl leading-relaxed">
           This page provides a comprehensive overview of all toxin entries, highlighting whether
           structural data, binding pockets, motifs, interactions, and ligands are available for each
@@ -55,7 +55,6 @@ export default function AnalysisHubPage() {
             <thead>
               <tr className="bg-gray-50 border-b border-gray-300">
                 <th className="px-4 py-3 font-semibold text-gray-700">Protein</th>
-                <th className="px-4 py-3 font-semibold text-gray-700">Structure</th>
                 <th className="px-4 py-3 font-semibold text-gray-700">Binding Pockets</th>
                 <th className="px-4 py-3 font-semibold text-gray-700">Structural Motifs</th>
                 <th className="px-4 py-3 font-semibold text-gray-700">Interactions</th>
@@ -65,7 +64,7 @@ export default function AnalysisHubPage() {
             <tbody className="divide-y divide-gray-200">
               {isPending && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-gray-500">
+                  <td colSpan={5} className="px-4 py-12 text-center text-gray-500">
                     <div className="spinner mx-auto mb-3" />
                     Loading dashboard...
                   </td>
@@ -73,7 +72,7 @@ export default function AnalysisHubPage() {
               )}
               {isError && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-red-500 font-medium">
+                  <td colSpan={5} className="px-4 py-8 text-center text-red-500 font-medium">
                     Failed to load analysis dashboard.
                   </td>
                 </tr>
@@ -87,13 +86,6 @@ export default function AnalysisHubPage() {
                   <td className="px-4 py-3">
                     <div className="font-mono text-xs font-bold text-[var(--color-primary)]">{item.uniprot_id}</div>
                     <div className="text-gray-900 line-clamp-1" title={item.name}>{item.name}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    {item.has_structure ? (
-                      <span className="badge-score bg-blue-100 text-blue-800">Yes</span>
-                    ) : (
-                      <span className="badge-score bg-gray-100 text-gray-500">No</span>
-                    )}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={item.has_structure ? item.pockets_status : 'unavailable'} label="Pockets" />

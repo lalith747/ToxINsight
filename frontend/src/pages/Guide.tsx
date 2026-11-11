@@ -3,7 +3,6 @@ import {
   Search,
   Library,
   User,
-  Wrench,
   GitCompare,
   Dna,
   Activity,
@@ -138,29 +137,15 @@ export default function Guide() {
         href="/search"
         whatItDoes="A complete profile for a single toxin entry — amino acid sequence, physicochemical properties, GO terms, literature references, 3D AlphaFold and Experimental structure viewers, binding pockets, structural motifs, interactions, and known ligands. You can also generate a downloadable PDF report."
         howToUse={[
-          'Reach this page by clicking any protein name in Search, Taxonomy, or BLAST results.',
+          'Reach this page by clicking any protein name in Search or Taxonomy results.',
           'Scroll through the tabbed sections: Overview, Sequence, Structure, GO Terms, References.',
           'Click the "Download PDF Report" button in the quick links panel to generate a printable summary.',
-          'Use the "Structure and Structural Features" button at the bottom to jump to the full analysis panel.',
+          'Use the "Structural Features" button at the bottom to jump to the full analysis panel.',
         ]}
       />
 
       <GuideSection
         number={4}
-        icon={<Wrench className="w-4 h-4" />}
-        title="BLAST / Sequence Query"
-        href="/query/sequence"
-        whatItDoes="Paste a raw amino acid sequence to find matching or similar toxins. Distinguishes between an exact match already in the database, a hit in UniProt not yet ingested, or a novel sequence — and ranks all near-matches by identity percentage."
-        howToUse={[
-          'Navigate to the BLAST page.',
-          'Paste your query amino acid sequence (single-letter code, no headers needed).',
-          'Click Search and wait for results.',
-          'Review the ranked hits — identity %, E-value, and a direct link to each matching protein.',
-        ]}
-      />
-
-      <GuideSection
-        number={5}
         icon={<GitCompare className="w-4 h-4" />}
         title="Pairwise Toxin Comparison"
         href="/compare"
@@ -191,11 +176,11 @@ export default function Guide() {
       <GuideSection
         number={7}
         icon={<Activity className="w-4 h-4" />}
-        title="Structure and Structural Features"
+        title="Structural Features"
         href="/analysis"
         whatItDoes="A database-wide dashboard showing which proteins have completed computational analyses — 3D binding pockets (DoGSiteScorer), structural motifs, STRING interaction networks, and known ligands. A quick audit of structural coverage across the entire database."
         howToUse={[
-          'Navigate to Structure & Features from the sidebar.',
+          'Navigate to Structural Features from the sidebar.',
           'Browse the table — each column shows whether that analysis is complete (✓), pending, or unavailable.',
           'Click any protein row to jump to its Protein Detail page and trigger or view individual analyses.',
         ]}

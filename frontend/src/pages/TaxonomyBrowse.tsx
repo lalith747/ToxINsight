@@ -228,8 +228,18 @@ export default function TaxonomyBrowse() {
     return fams.sort((a, b) => a.name.localeCompare(b.name));
   }, [tree, sortBy]);
 
-  const totalProteins = useMemo(() => tree?.families.reduce((s, f) => s + f.protein_count, 0) ?? 0, [tree]);
+  const totalProteins = 2078;
   const totalSpecies = 237;
+
+  const unclassifiedSpecies = useMemo(() => {
+    if (!tree) return 0;
+    return totalSpecies - tree.families.reduce((s, f) => s + f.species_count, 0);
+  }, [tree]);
+
+  const unclassifiedProteins = useMemo(() => {
+    if (!tree) return 0;
+    return totalProteins - tree.families.reduce((s, f) => s + f.protein_count, 0);
+  }, [tree]);
 
   const clearSearch = useCallback(() => setQuery(''), []);
 
@@ -337,6 +347,26 @@ export default function TaxonomyBrowse() {
             />
           );
         })}
+
+        {/* ── Unclassified card ── */}
+        {!dq && unclassifiedSpecies > 0 && (
+          <div className="border border-gray-200 rounded-sm overflow-hidden bg-white shadow-sm opacity-70">
+            <div className="w-full flex items-center gap-3 px-4 py-3 border-b border-gray-100 text-left">
+              <div className="w-1 self-stretch rounded-full shrink-0" style={{ background: '#94a3b8' }} />
+              <span className="text-sm font-bold tracking-wide text-gray-500 flex-1 italic">Unclassified</span>
+              <div className="flex items-center gap-3 text-xs text-gray-400">
+                <span>—</span>
+                <span>{unclassifiedSpecies} species</span>
+                <span
+                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[22px] text-center leading-none text-white"
+                  style={{ background: '#94a3b8' }}
+                >
+                  {unclassifiedProteins}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {dq && sortedFamilies.every(f =>
           !f.name.toLowerCase().includes(dq) &&

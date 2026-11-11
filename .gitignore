@@ -48,3 +48,18 @@ backend/venomscope.db
 backend/venomscope_db_dump.sql
 cloudflared.deb
 test_molstar.js
+
+# --- Junk / local artifacts ---
+ToxINsight_Final.zip
+cloudflared.deb
+test_molstar.js
+LOCAL_DEPLOYMENT_GUIDE.md
+RUN.md
+backend/venomscope.db
+backend/venomscope_db_dump.sql
+backend/*.log
+backend/refresh_log.txt
+backend/predict_all.log
+backend/ligand_predict.log
+backend/ligands_final.log
+backend/ligands_rcsb.log

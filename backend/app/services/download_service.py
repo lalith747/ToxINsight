@@ -7,6 +7,9 @@ from app.services.search_service import search_proteins
 
 def generate_fasta_export(db: Session, filters: SearchFilters) -> StreamingResponse:
     _, _, proteins = search_proteins(db, filters=filters, skip=0, limit=10000)
+    if filters.uniprot_ids:
+        uid_set = {uid.strip().upper() for uid in filters.uniprot_ids}
+        proteins = [p for p in proteins if p.uniprot_id.upper() in uid_set]
     
     output = io.StringIO()
     for p in proteins:
@@ -26,6 +29,9 @@ def generate_fasta_export(db: Session, filters: SearchFilters) -> StreamingRespo
 
 def generate_csv_export(db: Session, filters: SearchFilters) -> StreamingResponse:
     _, _, proteins = search_proteins(db, filters=filters, skip=0, limit=10000)
+    if filters.uniprot_ids:
+        uid_set = {uid.strip().upper() for uid in filters.uniprot_ids}
+        proteins = [p for p in proteins if p.uniprot_id.upper() in uid_set]
     
     output = io.StringIO()
     writer = csv.writer(output)

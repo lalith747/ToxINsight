@@ -5,8 +5,9 @@ const DEFAULT_ITEMS = [
   'Binding Pockets',
   'STRING Interactions',
   'Physicochemical Profiling',
-  'BLAST',
   'MSA',
+  'Taxonomy Browser',
+  '3D Superimposition',
 ];
 
 interface FeatureMarqueeProps {
