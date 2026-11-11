@@ -1,169 +1,110 @@
-# ToxINsight Backend
+# ToxINsight — Backend
 
-FastAPI + PostgreSQL backend for ToxINsight — a bioinformatics web server for snake venom proteins.
+FastAPI-based REST API powering the ToxINsight platform.
+
+**Live API:** `https://api.toxinsight.in`  
+**API Docs (Swagger):** `https://api.toxinsight.in/docs`
+
+---
+
+## Stack
+
+| Component | Technology |
+|---|---|
+| Framework | FastAPI 0.115 |
+| ORM | SQLAlchemy 2.0 |
+| Database | PostgreSQL 16 |
+| Migrations | Alembic |
+| Structural Analysis | BioPython, US-align |
+| Similarity Search | Foldseek |
+| Pocket Detection | Local SASA-based detection (BioPython) |
+
+---
 
 ## Directory Structure
 
 ```
 backend/
-├── app/                              # Application source code
-│   ├── __init__.py
-│   ├── main.py                       # FastAPI app entrypoint, CORS config, router registration
+├── app/
+│   ├── main.py                   # FastAPI entrypoint, CORS config, router registration
 │   ├── core/
-│   │   ├── config.py                 # Pydantic Settings — all config from environment variables
-│   │   └── database.py               # SQLAlchemy 2.0 engine, session, Base class, get_db dependency
-│   ├── models/                       # One SQLAlchemy model per database table
-│   │   ├── __init__.py               # Imports all models (Alembic autodiscovery)
-│   │   ├── species.py                # Species — taxonomy, scientific name, NCBI ID
-│   │   ├── family.py                 # Family — venom protein families (SVMP, PLA2, 3FTx, etc.)
-│   │   ├── protein.py                # Protein — core record, FK to species + family
-│   │   ├── structure.py              # Structure — experimental (PDB) + AlphaFold predicted
-│   │   ├── property.py               # ProteinProperty — physicochemical properties (1:1 with protein)
-│   │   ├── go_term.py                # GoTerm — Gene Ontology annotations (1:N with protein)
-│   │   ├── reference.py              # Reference — publications (M:N with protein)
-│   │   ├── download.py               # Download — generated downloadable files
-│   │   ├── analysis.py               # ProteinPocket & ProteinMotif tables
-│   │   └── associations.py           # Many-to-many join tables (protein_references)
-│   ├── schemas/                      # Pydantic request/response schemas (Phase 2)
+│   │   ├── config.py             # Pydantic Settings — environment-based configuration
+│   │   └── database.py           # SQLAlchemy engine, session factory, get_db dependency
+│   ├── models/                   # SQLAlchemy ORM models (one file per table)
+│   │   ├── species.py            # Venomous species and taxonomy
+│   │   ├── family.py             # Venom protein family classification
+│   │   ├── protein.py            # Core protein records
+│   │   ├── structure.py          # Experimental (PDB) and AlphaFold structures
+│   │   ├── property.py           # Physicochemical properties (1:1 with protein)
+│   │   ├── go_term.py            # Gene Ontology annotations
+│   │   ├── reference.py          # Linked publications (M:N)
+│   │   └── analysis.py           # Binding pocket and structural motif cache tables
+│   ├── schemas/                  # Pydantic request/response schemas
 │   ├── api/
-│   │   └── routes/                   # One FastAPI router per resource
-│   │       ├── health.py             # GET /api/health — confirms API + DB are up
-│   │       └── analysis.py           # POST/GET for DoGSite3 and Folddisco
-│   └── services/                     # Business logic layer (dogsite_service, foldseek_service)
+│   │   └── routes/               # FastAPI routers (one per resource group)
+│   │       ├── health.py         # GET /api/health
+│   │       ├── proteins.py       # Protein CRUD and search
+│   │       ├── structures.py     # Structure retrieval and download
+│   │       ├── search.py         # Full-text and faceted search
+│   │       ├── downloads.py      # FASTA / CSV export
+│   │       ├── analysis.py       # Pocket detection and structural similarity
+│   │       ├── msa.py            # Multiple sequence alignment
+│   │       ├── compare.py        # Pairwise structure superimposition (US-align)
+│   │       ├── interactions.py   # Protein-protein interactions
+│   │       └── ligands.py        # Ligand binding data
+│   └── services/                 # Business logic and analysis service layer
+│       ├── search_service.py     # Search and filtering logic
+│       ├── download_service.py   # FASTA/CSV generation
+│       ├── pocket_service.py     # Binding pocket detection (local, BioPython SASA)
+│       ├── foldseek_service.py   # Structural similarity via Foldseek
+│       ├── msa_service.py        # EBI Clustal Omega integration
+│       └── compare_service.py    # US-align 3D superimposition
 │
-├── scripts/                          # Data ingestion pipeline
-│   ├── __init__.py
-│   ├── pipeline.py                   # ★ Master orchestrator — runs all steps in order
-│   ├── utils.py                      # Shared utilities (filename parser, rate limiter, etc.)
-│   ├── ingest_proteins_from_uniprot.py   # Step 2: fetch protein metadata from UniProt API
-│   ├── ingest_structures.py          # Step 3: parse PDB/CIF files, populate structures table
-│   ├── compute_properties.py         # Step 4: Biopython ProtParam physicochemical calculations
-│   └── fetch_alphafold.py            # Step 5: download AlphaFold predicted structures
-│
-├── data/                             # Data files (mostly git-ignored, see data/README.md)
-│   ├── README.md                     # Explains what goes where
-│   ├── structures/
-│   │   ├── experimental/             # Your downloaded PDB/CIF files from RCSB
-│   │   └── alphafold/                # AlphaFold predictions (auto-downloaded)
-│   ├── mapping/
-│   │   └── pdb_uniprot_map.csv       # Fallback CSV mapping (if filenames don't have UniProt IDs)
-│   └── exports/                      # Generated bulk download files (FASTA, CSV, JSON)
-│
-├── alembic/                          # Database migrations
-│   ├── env.py                        # Configured to import all models automatically
-│   ├── script.py.mako                # Migration template
-│   └── versions/                     # Auto-generated migration files
-│
-├── alembic.ini                       # Alembic configuration (URL overridden by env.py)
-├── docker-compose.yml                # Local PostgreSQL container
-├── requirements.txt                  # Python dependencies
-├── .env.example                      # Template for environment variables
-└── README.md                         # This file
+├── alembic/                      # Database migration files
+├── scripts/                      # Data ingestion pipeline scripts
+├── alembic.ini
+├── docker-compose.yml
+└── requirements.txt
 ```
 
-## Quick Start
-
-```bash
-# 1. Copy environment variables
-cp .env.example .env
-
-# 2. Start PostgreSQL
-docker compose up -d
-
-# 3. Create virtual environment and install dependencies
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# 4. Run the first migration
-alembic revision --autogenerate -m "initial schema"
-alembic upgrade head
-
-# 5. Start the API
-uvicorn app.main:app --reload
-```
-
-Visit `http://localhost:8000/api/health` to confirm everything is running.
-Interactive API docs: `http://localhost:8000/docs`
-
-## Data Ingestion Pipeline
-
-The pipeline populates the database from your downloaded PDB/CIF structure files.
-
-### Prerequisites
-
-- Structure files named as `UniProtID_PDBID.cif` (e.g., `P0C1Z0_1JD0.cif`)
-- PostgreSQL running and migrations applied
-- Virtual environment activated with dependencies installed
-
-### One Command — Full Pipeline
-
-```bash
-python -m scripts.pipeline --source-dir /path/to/your/structure/files
-```
-
-This runs 5 steps in order:
-
-| Step | Script | What it does |
-|------|--------|-------------|
-| 1 | `pipeline.py` | Scans filenames → extracts UniProt IDs |
-| 2 | `ingest_proteins_from_uniprot.py` | Fetches protein metadata from UniProt API |
-| 3 | `ingest_structures.py` | Parses PDB/CIF files → populates structures table |
-| 4 | `compute_properties.py` | Computes MW, pI, GRAVY, etc. via Biopython |
-| 5 | `fetch_alphafold.py` | Downloads AlphaFold predicted structures |
-
-### Pipeline Options
-
-```bash
-# Dry run — see what would happen without touching the database:
-python -m scripts.pipeline --source-dir data/structures/experimental/ --dry-run
-
-# Skip specific steps:
-python -m scripts.pipeline --source-dir data/structures/experimental/ --skip-alphafold
-
-# Re-run only properties (skip everything else):
-python -m scripts.pipeline --source-dir data/structures/experimental/ \
-    --skip-uniprot --skip-structures --skip-alphafold
-```
-
-### Running Individual Steps
-
-Each script can also be run independently:
-
-```bash
-# Ingest proteins from UniProt:
-python -m scripts.ingest_proteins_from_uniprot --source-dir data/structures/experimental/
-
-# Ingest structures from files:
-python -m scripts.ingest_structures --source-dir data/structures/experimental/
-
-# Compute physicochemical properties:
-python -m scripts.compute_properties
-
-# Fetch AlphaFold predictions:
-python -m scripts.fetch_alphafold
-```
+---
 
 ## Database Schema
 
-| Table | Purpose | Key Columns |
-|-------|---------|-------------|
-| `species` | Snake species and taxonomy | scientific_name, taxonomy_id, genus, taxonomic_family |
-| `families` | Venom protein family classification | name, code (SVMP, PLA2, 3FTx, etc.) |
-| `proteins` | Core protein records | uniprot_id, name, sequence, length, function |
-| `structures` | Experimental + AlphaFold structures | pdb_id, method, resolution, source, plddt |
-| `properties` | Physicochemical properties (1:1) | MW, pI, GRAVY, instability_index, etc. |
-| `go_terms` | Gene Ontology annotations | go_id, term, category |
-| `references` | Linked publications (M:N) | title, authors, doi, pubmed_id |
-| `downloads` | Generated downloadable files | file_type, file_path |
-| `protein_pockets`| Cached DoGSite3 pocket predictions | status, job_id, pockets_data |
-| `protein_motifs` | Cached Folddisco structural motifs | status, job_id, motifs_data |
-| `protein_interactions` | STRING DB interaction partners | partner_string_id, combined_score, status |
-| `protein_ligands` | BindingDB small molecule ligands | monomer_id, affinity_type, affinity_value, status |
+| Table | Description |
+|---|---|
+| `species` | Venomous snake species — scientific name, taxonomy ID, taxonomic family |
+| `families` | Venom protein families — SVMP, PLA2, 3FTx, Kunitz, etc. |
+| `proteins` | Core protein records — UniProt ID, sequence, function, mechanism, subfamily |
+| `structures` | Experimental (PDB) and AlphaFold structures with method, resolution, pLDDT |
+| `properties` | Physicochemical properties — MW, pI, GRAVY, instability index (1:1 with protein) |
+| `go_terms` | Gene Ontology annotations |
+| `references` | Linked publications (M:N with proteins) |
+| `protein_pockets` | Cached binding pocket predictions — volume, surface area, druggability score |
+| `protein_motifs` | Cached Foldseek structural similarity results |
+| `protein_interactions` | Protein–protein interaction partners (STRING DB) |
+| `protein_ligands` | Small molecule ligand binding data (BindingDB) |
 
-## Notes
+---
 
-- No API keys are required — UniProt, RCSB PDB, PDBe, AlphaFold, STRING DB, and BindingDB are all public REST APIs.
-- `.env` is git-ignored. Only `.env.example` is committed.
-- All ingestion scripts are idempotent — safe to re-run without duplicating data.
-- Structure files (*.pdb, *.cif) are git-ignored — they never get committed to the repo.
+## Key API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/v1/search/` | Search and filter proteins |
+| `GET` | `/api/v1/proteins/{uniprot_id}` | Full protein record |
+| `GET` | `/api/v1/structures/{id}/download` | Download structure file (mmCIF/PDB) |
+| `POST` | `/api/v1/downloads/fasta` | Export selected proteins as FASTA |
+| `POST` | `/api/v1/downloads/csv` | Export selected proteins as CSV |
+| `GET` | `/api/v1/analysis/pockets/{protein_id}` | Binding pocket prediction data |
+| `GET` | `/api/v1/analysis/motifs/{protein_id}` | Structural similarity results |
+| `GET` | `/api/v1/msa/search` | Multiple sequence alignment |
+
+Full interactive documentation: `https://api.toxinsight.in/docs`
+
+---
+
+## Contact
+
+📧 toxnsight@gmail.com

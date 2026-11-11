@@ -1,54 +1,93 @@
-# ToxINsight Frontend
+# ToxINsight — Frontend
 
-The frontend interface for ToxINsight, a comprehensive bioinformatics web server for snake venom proteins.
+React + TypeScript SPA for the ToxINsight venom protein database.
 
-## Features
+**Live:** [https://toxinsight.in](https://toxinsight.in)
 
-- **Dashboard**: High-level database statistics, recent additions, and quick links.
-- **Advanced Search**: Filter and sort proteins by taxonomy (family, species), physicochemical properties (mass, pI), and keywords.
-- **Protein Detail Pages**:
-  - Detailed metadata, Gene Ontology (GO) terms, and linked literature (PMIDs, DOIs).
-  - 3D Structure Viewer (PDBe Mol*) for PDB and AlphaFold structures.
-  - Interactive sequence viewing.
-  - Direct sequence-to-structure prediction using ESMFold.
-- **Computational Analysis Hub**:
-  - Pocket and cavity prediction (DoGSite3).
-  - Protein-Protein Interactions (STRING DB).
-  - Small Molecule Binding / Ligands (BindingDB).
-  - 3D Structural similarity search (Foldseek).
-- **Protein Comparison**:
-  - Side-by-side physicochemical property radar charts.
-  - Side-by-side 3D structural comparison.
-  - Global sequence alignments.
+---
 
-## Tech Stack
+## Stack
 
-- **Framework**: React 18 with Vite
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Data Fetching**: React Query (TanStack Query)
-- **Routing**: React Router DOM v6
-- **Charts/Viz**: Recharts
-- **Icons**: Lucide React
-- **Structure Viewer**: PDBe Mol* (Molstar)
+| Component | Technology |
+|---|---|
+| Framework | React 19 + TypeScript 5 |
+| Build Tool | Vite |
+| Data Fetching | TanStack Query (React Query v5) |
+| Routing | React Router v7 |
+| 3D Viewer | PDBe Molstar |
+| Styling | Tailwind CSS + Custom CSS |
+| Charts | Recharts |
 
-## Development Setup
+---
 
-1. Make sure the FastAPI backend is running (see `../backend/README.md`).
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-## Environment Variables
-
-Create a `.env.local` file in this directory to configure the backend URL if it differs from the default:
+## Directory Structure
 
 ```
-VITE_API_URL=http://localhost:8000/api/v1
+frontend/src/
+├── api/
+│   ├── client.ts                 # Axios instance with base URL config
+│   └── queries/                  # React Query hooks (one file per resource)
+│       ├── useSearch.ts          # Search and filter proteins
+│       ├── useProtein.ts         # Single protein detail
+│       ├── useAnalysis.ts        # Pocket and motif analysis
+│       ├── useInteractions.ts    # Protein-protein interactions
+│       └── useLigands.ts         # Ligand data
+│
+├── components/
+│   ├── layout/
+│   │   └── Layout.tsx            # App shell — sidebar nav, header, mobile menu
+│   ├── protein/
+│   │   ├── AnalysisPanel.tsx     # Tabbed panel: pockets, similarity, interactions, ligands
+│   │   └── StructureMetadata.tsx # Structure source, resolution, pLDDT info
+│   ├── search/
+│   │   └── SearchFiltersForm.tsx # Sidebar filter controls for the search page
+│   └── ui/                       # Shared UI primitives
+│       ├── StructureViewer.tsx   # PDBe Molstar 3D viewer wrapper
+│       ├── Legend.tsx            # Glossary/legend component
+│       ├── InfoTile.tsx          # Card/tile container
+│       └── FeatureMarquee.tsx    # Scrolling feature highlight strip
+│
+├── pages/
+│   ├── Home.tsx                  # Landing page with platform overview
+│   ├── Search.tsx                # Protein search with filters, table, export
+│   ├── ProteinDetail.tsx         # Full protein page with 3D viewer and metadata
+│   ├── ProteinAnalysisPage.tsx   # Structural features analysis (pockets, Foldseek, etc.)
+│   ├── AnalysisHubPage.tsx       # Analysis overview hub
+│   ├── TaxonomyBrowse.tsx        # Taxonomy tree browser
+│   ├── DistributionAtlas.tsx     # Species and family distribution charts
+│   ├── MSAPage.tsx               # Multiple sequence alignment
+│   ├── CompareProteins.tsx       # Pairwise structure superimposition
+│   ├── WorkspacePage.tsx         # Saved protein collections
+│   ├── Guide.tsx                 # Platform usage guide
+│   ├── About.tsx                 # About the project
+│   └── Contact.tsx               # Contact information
+│
+├── context/
+│   └── WorkspaceContext.tsx      # Persistent saved proteins (localStorage)
+│
+└── assets/                       # Static images, logo
 ```
+
+---
+
+## Pages & Features
+
+| Page | Route | Description |
+|---|---|---|
+| Home | `/` | Platform overview, stats, feature highlights |
+| Search | `/search` | Full-text + faceted search, checkbox selection, FASTA/CSV export |
+| Protein Detail | `/proteins/:id` | Sequence, 3D structure, physicochemical properties, literature |
+| Structural Features | `/proteins/:id/analysis` | Binding pockets, Foldseek similarity, interactions, ligands |
+| Taxonomy Browser | `/taxonomy` | Interactive taxonomy tree with species counts |
+| Distribution Atlas | `/atlas` | Protein family and species distribution charts |
+| MSA | `/msa` | Multiple sequence alignment (Clustal Omega) |
+| Compare | `/compare` | Pairwise 3D structure superimposition (US-align) |
+| Workspace | `/workspace` | Personal saved protein collections and PDF report export |
+| Guide | `/guide` | Platform documentation |
+| About | `/about` | Project background and team |
+
+---
+
+## Contact
+
+📧 toxnsight@gmail.com
